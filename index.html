@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Papa, j’ai fait un site — Liste de Noël 2026</title>
-  <meta name="description" content="La liste de Noël 2026 de ton enfant : 5 cadeaux, dont une option nucléaire à 271 €, des liens réels et des blagues douteuses.">
+  <meta name="description" content="La liste de Noël 2026 de ton enfant : 7 cadeaux, dont une option nucléaire à 271 € et un cadeau irréalisable (PS5 Pro + GTA 6), des liens réels et des blagues douteuses.">
   <meta name="theme-color" content="#0b1a15">
   <meta name="color-scheme" content="dark">
   <meta name="robots" content="noindex, nofollow">
@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://victorcesiva.github.io/noel-papa/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Papa, j’ai fait un site.">
-  <meta property="og:description" content="Ma liste de Noël 2026. 5 cadeaux. 1 seule carte bleue. 0 pression.">
+  <meta property="og:description" content="Ma liste de Noël 2026. 7 cadeaux. 1 seule carte bleue. 1 rêve inavouable.">
   <meta property="og:image" content="https://victorcesiva.github.io/noel-papa/assets/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -974,7 +974,7 @@
 
     .stamp {
       position: absolute;
-      top: 33%;
+      top: 22%;
       right: 7%;
       z-index: 5;
       pointer-events: none;
@@ -1174,6 +1174,113 @@
     @media (hover: hover) {
       .gift--nuclear .pick:hover { background: rgba(248, 241, 227, .08); }
       .gift--nuclear .pick[aria-pressed="true"]:hover { background: #c13d26; }
+    }
+
+    /* Cadeau irréalisable : PS5 Pro + GTA 6 */
+    .gift--dream {
+      grid-column: 1 / -1;
+      background: #0a1224;
+      color: var(--cream);
+      border-color: #294a86;
+      box-shadow: 8px 8px 0 rgba(46, 91, 209, .38);
+      transform: none;
+    }
+
+    .gift--dream.is-picked {
+      border-color: #7fb0ff;
+      box-shadow: 8px 8px 0 rgba(46, 91, 209, .65);
+    }
+
+    .gift--dream .gift__top { border-color: rgba(248, 241, 227, .16); }
+    .gift--dream .gift__num { color: rgba(248, 241, 227, .45); }
+    .gift--dream .gift__badge { background: #2d5bd1; color: var(--cream); }
+
+    .gift--dream .gift__media {
+      background: radial-gradient(circle at 50% 45%, #1b3570 0%, #070b16 72%);
+    }
+
+    .gift--dream .gift__media::before { background: rgba(46, 91, 209, .38); }
+
+    .gift--dream .gift__media img {
+      filter: drop-shadow(0 22px 28px rgba(0, 0, 0, .58));
+    }
+
+    .gift--dream .gift__price {
+      background: var(--gold);
+      color: var(--ink);
+      border-color: #a97a2f;
+      box-shadow: 2px 3px 0 rgba(0, 0, 0, .55);
+    }
+
+    .gift--dream .gift__kicker { color: rgba(248, 241, 227, .44); }
+    .gift--dream .gift__body h3 { color: var(--cream); }
+    .gift--dream .gift__body h3 em { color: #7fb0ff; }
+    .gift--dream .gift__pitch { color: rgba(248, 241, 227, .72); }
+    .gift--dream .gift__facts { color: rgba(248, 241, 227, .68); }
+    .gift--dream .gift__facts li::before { color: #7fb0ff; }
+    .gift--dream .gift__risk { border-color: rgba(248, 241, 227, .15); }
+    .gift--dream .risk__dots span { border-color: #7fb0ff; }
+    .gift--dream .risk__dots span.on { background: #7fb0ff; }
+    .gift--dream .risk__text { color: rgba(248, 241, 227, .5); }
+
+    .gift--dream .btn--shop {
+      background: #2d5bd1;
+      color: var(--cream);
+      border-color: #5f8cff;
+      box-shadow: 0 4px 0 #142a5a;
+    }
+
+    .gift--dream .pick { border-color: rgba(248, 241, 227, .4); color: var(--cream); }
+    .gift--dream .pick[aria-pressed="true"] { background: #2d5bd1; border-color: #2d5bd1; }
+    .gift--dream .pick[aria-pressed="true"] .pick__box { border-color: rgba(255, 255, 255, .7); }
+    .gift--dream .stamp {
+      border-color: #7fb0ff;
+      color: #dce9ff;
+      background: rgba(7, 11, 22, .78);
+    }
+
+    @media (hover: hover) {
+      .gift--dream .btn--shop:hover { background: #3b6aef; }
+      .gift--dream .pick:hover { background: rgba(248, 241, 227, .08); }
+      .gift--dream .pick[aria-pressed="true"]:hover { background: #3b6aef; }
+    }
+
+    .combo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 14px 0 16px;
+      padding: 12px;
+      border: 1px dashed rgba(248, 241, 227, .25);
+      border-radius: 10px;
+      background: rgba(248, 241, 227, .045);
+    }
+
+    .combo img {
+      width: 64px;
+      height: auto;
+      flex: 0 0 auto;
+      border-radius: 4px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, .45);
+    }
+
+    .combo p {
+      margin: 0;
+      color: rgba(248, 241, 227, .7);
+      font-size: .8rem;
+      line-height: 1.45;
+    }
+
+    .combo strong { color: var(--cream); }
+
+    .combo a {
+      display: inline-block;
+      margin-top: 4px;
+      color: #7fb0ff;
+      font-family: var(--mono);
+      font-size: 8px;
+      letter-spacing: .02em;
+      text-underline-offset: 3px;
     }
 
     /* ============================================================
@@ -2054,6 +2161,28 @@
       .note-card__sign { flex: 0 0 auto; max-width: 190px; margin: 0; text-align: right; line-height: 1.5; }
     }
 
+    /* Le sac passe en pleine largeur à partir de 700 px */
+    @media (min-width: 700px) {
+      #gift-tote {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: .85fr 1.15fr;
+        grid-template-rows: auto 1fr;
+        transform: none;
+      }
+      #gift-tote .gift__top { grid-column: 1 / -1; }
+      #gift-tote .gift__media {
+        grid-column: 1;
+        grid-row: 2;
+        aspect-ratio: auto;
+        min-height: 430px;
+        height: 100%;
+      }
+      #gift-tote .gift__body { grid-column: 2; grid-row: 2; }
+      #gift-tote .gift__media picture { inset: 26px 34px; }
+      #gift-tote .stamp { top: 24%; left: 5%; right: auto; }
+    }
+
     @media (min-width: 900px) {
       .gift--nuclear {
         display: grid;
@@ -2076,7 +2205,24 @@
         padding: 30px 34px 30px;
       }
       .gift--nuclear .gift__media img { max-height: 470px; }
-      .gift--nuclear .stamp { top: 24%; right: 5%; }
+      .gift--nuclear .stamp { top: 24%; left: 5%; right: auto; }
+
+      .gift--dream {
+        display: grid;
+        grid-template-columns: .9fr 1.1fr;
+        grid-template-rows: auto 1fr;
+      }
+      .gift--dream .gift__top { grid-column: 1 / -1; }
+      .gift--dream .gift__media {
+        grid-column: 1;
+        grid-row: 2;
+        aspect-ratio: auto;
+        min-height: 460px;
+        height: 100%;
+      }
+      .gift--dream .gift__body { grid-column: 2; grid-row: 2; padding: 30px 34px; }
+      .gift--dream .gift__media picture { inset: 28px 34px; }
+      .gift--dream .stamp { top: 22%; left: 5%; right: auto; }
       .hero__lead { margin-top: 28px; }
     }
 
@@ -2160,7 +2306,7 @@
             C’est ma liste de Noël. La mienne, pas la tienne : tu choisis, tu payes, je reçois. Oui, un site entier. Non, je n’avais pas que ça à faire. Enfin si.
           </p>
           <div class="hero__actions">
-            <a class="btn btn--primary" href="#cadeaux">Voir les 5 cadeaux <span aria-hidden="true">↓</span></a>
+            <a class="btn btn--primary" href="#cadeaux">Voir les 7 cadeaux <span aria-hidden="true">↓</span></a>
             <a class="btn btn--ghost" href="#notice">Mode d’emploi</a>
           </div>
 
@@ -2178,7 +2324,7 @@
               </div>
             </div>
             <p class="hero__micro">
-              5 cadeaux pour moi · <strong>824 €</strong> pour toi · 0 compte à créer<br>
+              7 cadeaux pour moi · <strong>1&nbsp;863 €</strong> pour toi · 0 compte à créer<br>
               Livraison avant Noël si tu t’y prends maintenant.
             </p>
           </div>
@@ -2188,10 +2334,10 @@
       <div class="marquee" aria-hidden="true">
         <div class="marquee__track">
           <div class="marquee__group">
-            <span>Prix réels</span><span>Liens qui marchent (normalement)</span><span>Blagues douteuses</span><span>5 cadeaux pour moi</span><span>1 Papa pour payer</span><span>0 pression</span>
+            <span>Prix réels</span><span>Liens qui marchent (normalement)</span><span>Blagues douteuses</span><span>7 cadeaux pour moi</span><span>1 Papa pour payer</span><span>0 pression</span>
           </div>
           <div class="marquee__group">
-            <span>Prix réels</span><span>Liens qui marchent (normalement)</span><span>Blagues douteuses</span><span>5 cadeaux pour moi</span><span>1 Papa pour payer</span><span>0 pression</span>
+            <span>Prix réels</span><span>Liens qui marchent (normalement)</span><span>Blagues douteuses</span><span>7 cadeaux pour moi</span><span>1 Papa pour payer</span><span>0 pression</span>
           </div>
         </div>
       </div>
@@ -2200,7 +2346,7 @@
         <div class="wrap">
           <div class="section-head">
             <p class="eyebrow"><span class="eyebrow__star" aria-hidden="true">✦</span> 01 · La sélection</p>
-            <h2>Cinq cadeaux.<br><em>Une seule carte bleue.</em></h2>
+            <h2>Sept cadeaux.<br><em>Une seule carte bleue.</em></h2>
             <p class="section-head__intro">Clique sur « Je prends celui-là » pour ajouter le cadeau à ton panier. C’est comme Amazon, mais avec des blagues et sans algorithme.</p>
             <p class="section-note">Prix relevés le 27.11.2026. Ils peuvent changer. Les blagues, non.</p>
           </div>
@@ -2368,6 +2514,43 @@
               <div class="stamp" aria-hidden="true">Validé<br>par Papa</div>
             </article>
 
+            <!-- 05 · TOTE -->
+            <article class="gift" id="gift-tote" data-id="tote" style="--accent: rgba(233, 183, 92, .20);">
+              <div class="gift__top">
+                <span class="gift__num">Lot n°05</span>
+                <span class="gift__badge">Le quotidien</span>
+              </div>
+              <div class="gift__media">
+                <span class="gift__price">59 €<small>au lieu de 80 €</small></span>
+                <picture>
+                  <source srcset="assets/tote.webp" type="image/webp">
+                  <img src="assets/tote.png" alt="Sac crossbody Tote Label SIV noir" width="542" height="900" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <div class="gift__body">
+                <p class="gift__kicker">Sac crossbody · 17 L · nylon déperlant</p>
+                <h3>Tote Label <em>SIV</em></h3>
+                <p class="gift__pitch">Un sac crossbody noir, discret, avec 17 litres, une poche pour le laptop et une sangle réglable. Pour transporter mes affaires sans ressembler à un sac de sport. Et sans perdre mes clés au fond.</p>
+                <ul class="gift__facts">
+                  <li>17 litres, deux poches intérieures (dont une zippée), et un compartiment pour un laptop 16 pouces.</li>
+                  <li>Nylon déperlant, sangle réglable, fermeture zippée. Il survit à la pluie, au métro et à mes week-ends improvisés.</li>
+                  <li>Prix : 59 € au lieu de 80 €. C’est le cadeau utile de la liste, celui que j’utiliserai tous les jours.</li>
+                </ul>
+                <div class="gift__risk">
+                  <div class="risk__dots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span><span></span></div>
+                  <span class="risk__text">Risque 1/5 · Peut devenir mon sac principal et ne plus jamais quitter mon dos</span>
+                </div>
+                <div class="gift__actions">
+                  <a class="btn btn--shop btn--block" href="https://totelabel.com/fr/products/slingbag-black" target="_blank" rel="noopener noreferrer">Voir chez Tote Label <span aria-hidden="true">↗</span></a>
+                  <button class="pick" type="button" data-pick="tote" aria-pressed="false">
+                    <span class="pick__box" aria-hidden="true">✓</span>
+                    <span class="pick__label">Je prends celui-là</span>
+                  </button>
+                </div>
+              </div>
+              <div class="stamp" aria-hidden="true">Validé<br>par Papa</div>
+            </article>
+
             <!-- NOTE -->
             <aside class="note-card" aria-label="Note de l’auteur">
               <div class="note-card__quote" aria-hidden="true">“</div>
@@ -2379,11 +2562,11 @@
               <span class="note-card__sign">— Ton enfant, qui a réfléchi 4 secondes</span>
             </aside>
 
-            <!-- 05 · TOM FORD -->
+            <!-- 06 · TOM FORD -->
             <article class="gift gift--nuclear" id="gift-tomford" data-id="tomford">
               <div class="hazard" aria-hidden="true"></div>
               <div class="gift__top">
-                <span class="gift__num">Lot n°05</span>
+                <span class="gift__num">Lot n°06</span>
                 <span class="gift__badge gift__badge--danger">⚠ Option nucléaire</span>
               </div>
               <div class="gift__media">
@@ -2424,6 +2607,50 @@
                 </div>
               </div>
               <div class="stamp stamp--danger" aria-hidden="true">Papa<br>a osé</div>
+            </article>
+
+            <!-- 07 · PS5 PRO + GTA 6 -->
+            <article class="gift gift--dream" id="gift-ps5" data-id="ps5">
+              <div class="gift__top">
+                <span class="gift__num">Lot n°07</span>
+                <span class="gift__badge">Cadeau irréalisable</span>
+              </div>
+              <div class="gift__media">
+                <span class="gift__price">979,98 €<small>PS5 Pro + GTA 6</small></span>
+                <picture>
+                  <source srcset="assets/ps5pro.webp" type="image/webp">
+                  <img src="assets/ps5pro.png" alt="Console PS5 Pro et manette DualSense" width="712" height="800" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <div class="gift__body">
+                <p class="gift__kicker">Console + jeu · le rêve inavouable</p>
+                <h3>PS5 Pro <em>+ GTA 6</em></h3>
+                <p class="gift__pitch">Une PS5 Pro et GTA 6. C’est le cadeau irréalisable de la liste : 979,98 €, soit plus que tout le reste réuni. C’est aussi 980 baguettes ou 1 960 croissants. Bref, c’est beau de rêver.</p>
+                <ul class="gift__facts">
+                  <li>PS5 Pro : 899,99 €. GTA 6 : 79,99 €. Total : 979,98 €.</li>
+                  <li>C’est officiellement le cadeau le plus cher de la liste. Et le seul qui demande un plan de financement.</li>
+                  <li>Si tu craques, je promets de faire la vaisselle jusqu’en 2027. (Mensonge, mais promis.)</li>
+                </ul>
+                <div class="combo">
+                  <img src="assets/gta6.jpg" alt="Jaquette de GTA 6" width="282" height="353" loading="lazy" decoding="async">
+                  <div>
+                    <p><strong>GTA 6 est inclus dans le rêve.</strong><br>Le jeu est vendu séparément (79,99 €).</p>
+                    <a href="https://www.fnac.com/a23085276/Grand-Theft-Auto-GTA-VI-PS5-Jeu-video-Playstation-5" target="_blank" rel="noopener noreferrer">Voir GTA 6 sur Fnac ↗</a>
+                  </div>
+                </div>
+                <div class="gift__risk">
+                  <div class="risk__dots" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span></div>
+                  <span class="risk__text">Risque 6/5 · Le banquier ne répond plus</span>
+                </div>
+                <div class="gift__actions">
+                  <a class="btn btn--shop btn--block" href="https://www.fnac.com/Console-Sony-PS5-Pro-Blanc-et-Noir/a20901133/w-4?oref=f43ae1ae-8e9c-7d64-7107-fc07b421c0a6" target="_blank" rel="noopener noreferrer">Voir la PS5 Pro sur Fnac <span aria-hidden="true">↗</span></a>
+                  <button class="pick" type="button" data-pick="ps5" aria-pressed="false">
+                    <span class="pick__box" aria-hidden="true">✓</span>
+                    <span class="pick__label">Je rêve un peu</span>
+                  </button>
+                </div>
+              </div>
+              <div class="stamp" aria-hidden="true">Papa<br>a rêvé</div>
             </article>
           </div>
         </div>
@@ -2532,11 +2759,15 @@
               </details>
               <details>
                 <summary>C’est quoi, l’option nucléaire ?</summary>
-                <p>Un parfum à 271 €. Il est là pour te faire relativiser les quatre autres. La prochaine fois, je mets une voiture.</p>
+                <p>Un parfum à 271 €. Il est là pour te faire relativiser les autres. La prochaine fois, je mets une voiture.</p>
+              </details>
+              <details>
+                <summary>C’est quoi, le cadeau irréalisable ?</summary>
+                <p>Une PS5 Pro + GTA 6. 979,98 €. C’est plus que tout le reste de la liste. C’est surtout pour te faire peur après la Bose. (Mais si tu craques, je ne dis rien.)</p>
               </details>
               <details>
                 <summary>Et si je prends tout ?</summary>
-                <p>Alors tu es officiellement mon héros. Et officieusement en train de négocier avec ton banquier. Le total est de 823,94 € (avec le code BLACKFRIDAY pour la Bose), pour information.</p>
+                <p>Alors tu es officiellement mon héros. Et officieusement en train de négocier avec ton banquier. Le total est de 1 862,92 € (avec le code BLACKFRIDAY pour la Bose), pour information.</p>
               </details>
               <details>
                 <summary>Les prix sont à jour ?</summary>
@@ -2568,7 +2799,7 @@
             <p class="certificate__body">
               Décerné à <strong>Papa</strong> pour avoir lu cette liste jusqu’au bout,
               sans cliquer sur « acheter » par accident.
-              Mention spéciale pour avoir résisté à l’option nucléaire.
+              Mention spéciale pour avoir résisté à l’option nucléaire et au cadeau irréalisable.
             </p>
             <div class="certificate__seal" aria-hidden="true">
               <span>★</span>
@@ -2670,7 +2901,9 @@
         { id: 'lip',      short: 'LIP Churchill T18',            price: 249,    locked: false },
         { id: 'logitech', short: 'Casque Logitech G PRO X 2',    price: 109.99, locked: false },
         { id: 'bose',     short: 'Bose SoundLink Flex 2',         price: 79.95,  locked: false },
-        { id: 'tomford',  short: 'Tom Ford Tobacco Vanille',     price: 271,    locked: true  }
+        { id: 'tote',     short: 'Tote Label SIV',                price: 59,     locked: false },
+        { id: 'tomford',  short: 'Tom Ford Tobacco Vanille',     price: 271,    locked: true  },
+        { id: 'ps5',      short: 'PS5 Pro + GTA 6',               price: 979.98, locked: false }
       ];
 
       const STORAGE_KEY = 'noel-papa-2026-v1';
@@ -2819,7 +3052,10 @@
           return 'L’option nucléaire, direct. Tu n’as pas peur, toi. Le banquier, si.';
         }
         if (picked.length === GIFTS.length) {
-          return 'Tout coché. Le conseil de famille est convoqué. Apporte des viennoiseries.';
+          return 'Tout coché, même le rêve. Le conseil de famille demande un prêt.';
+        }
+        if (state.picked.has('ps5')) {
+          return 'Le rêve est dans le panier. Le banquier, lui, est en PLS.';
         }
         if (state.picked.has('tomford')) {
           return 'L’option nucléaire est dans le panier. Le banquier va poser des questions. Prépare un discours.';
@@ -2891,8 +3127,8 @@
           const label = $('.pick__label', button);
           if (label) {
             label.textContent = isPicked
-              ? (id === 'tomford' ? 'Papa a osé' : 'C’est noté, Papa')
-              : 'Je prends celui-là';
+              ? (id === 'tomford' ? 'Papa a osé' : id === 'ps5' ? 'Papa a rêvé' : 'C’est noté, Papa')
+              : (id === 'ps5' ? 'Je rêve un peu' : 'Je prends celui-là');
           }
           const card = button.closest('.gift');
           if (card) card.classList.toggle('is-picked', isPicked);
@@ -2932,7 +3168,9 @@
           state.picked.add(id);
           toast(id === 'tomford'
             ? 'Papa a osé. Le conseil de famille est prévenu.'
-            : 'Ajouté au panier. Aucun engagement, sauf moral.');
+            : id === 'ps5'
+              ? 'Le rêve est dans le panier. Le banquier, lui, ne rêve pas.'
+              : 'Ajouté au panier. Aucun engagement, sauf moral.');
           confettiFrom(sourceElement, 18);
           bumpCart();
         }
@@ -2959,8 +3197,8 @@
         } else {
           selectable.forEach((gift) => state.picked.add(gift.id));
           toast(state.unlocked
-            ? 'Tout coché. Le banquier a été prévenu.'
-            : 'Les quatre cadeaux raisonnables sont cochés. L’option nucléaire reste verrouillée.');
+            ? 'Tout coché, même le rêve. Le banquier a pris feu.'
+            : 'Tout coché (sauf l’option nucléaire). Y compris le rêve. Le banquier a pris feu.');
           confettiFrom(els.selectAll, 30);
           bumpCart();
         }
@@ -3029,7 +3267,7 @@
       async function shareSite() {
         const data = {
           title: 'Papa, j’ai fait un site.',
-          text: 'Ma liste de Noël 2026. 5 cadeaux. 1 seule carte bleue. 0 pression.',
+          text: 'Ma liste de Noël 2026. 7 cadeaux. 1 seule carte bleue. 1 rêve inavouable.',
           url: window.location.href
         };
 
