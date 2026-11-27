@@ -1,6 +1,6 @@
 # 🎄 Papa, j’ai fait un site — Noël 2026
 
-Une liste de cadeaux de Noël mobile-first, avec un panier interactif, un compte à rebours et une « option nucléaire » à déverrouiller.
+La liste de cadeaux de Noël de l’enfant, envoyée à son père : c’est Papa qui choisit et qui paye, les cadeaux sont pour l’enfant. Le tout avec un panier interactif, un compte à rebours et une « option nucléaire » à déverrouiller.
 
 **En ligne :** https://victorcesiva.github.io/noel-papa/
 

@@ -233,7 +233,7 @@
       color: var(--gold);
     }
 
-    .section-head p {
+    .section-head__intro {
       max-width: 620px;
       margin: 0;
       color: rgba(248, 241, 227, .70);
@@ -1115,7 +1115,7 @@
     .recap .eyebrow { color: rgba(17, 36, 29, .56); }
     .recap .eyebrow__star { color: var(--green); }
     .recap .section-head h2 em { color: var(--green); }
-    .recap .section-head p { color: rgba(17, 36, 29, .68); }
+    .recap .section-head__intro { color: rgba(17, 36, 29, .68); }
 
     .receipt {
       position: relative;
@@ -2105,7 +2105,7 @@
             </svg>
           </div>
           <p class="hero__lead">
-            Pour ma liste de Noël. Oui, un site entier. Non, je n’avais pas que ça à faire. Enfin si.
+            C’est ma liste de Noël. La mienne, pas la tienne : tu choisis, tu payes, je reçois. Oui, un site entier. Non, je n’avais pas que ça à faire. Enfin si.
           </p>
           <div class="hero__actions">
             <a class="btn btn--primary" href="#cadeaux">Voir les 4 cadeaux <span aria-hidden="true">↓</span></a>
@@ -2126,7 +2126,7 @@
               </div>
             </div>
             <p class="hero__micro">
-              4 cadeaux · jusqu’à <strong>744 €</strong> · 0 compte à créer<br>
+              4 cadeaux pour moi · <strong>744 €</strong> pour toi · 0 compte à créer<br>
               Livraison avant Noël si tu t’y prends maintenant.
             </p>
           </div>
@@ -2136,10 +2136,10 @@
       <div class="marquee" aria-hidden="true">
         <div class="marquee__track">
           <div class="marquee__group">
-            <span>Prix réels</span><span>Liens qui marchent (normalement)</span><span>Blagues douteuses</span><span>4 cadeaux</span><span>1 Papa</span><span>0 pression</span>
+            <span>Prix réels</span><span>Liens qui marchent (normalement)</span><span>Blagues douteuses</span><span>4 cadeaux pour moi</span><span>1 Papa pour payer</span><span>0 pression</span>
           </div>
           <div class="marquee__group">
-            <span>Prix réels</span><span>Liens qui marchent (normalement)</span><span>Blagues douteuses</span><span>4 cadeaux</span><span>1 Papa</span><span>0 pression</span>
+            <span>Prix réels</span><span>Liens qui marchent (normalement)</span><span>Blagues douteuses</span><span>4 cadeaux pour moi</span><span>1 Papa pour payer</span><span>0 pression</span>
           </div>
         </div>
       </div>
@@ -2148,8 +2148,8 @@
         <div class="wrap">
           <div class="section-head">
             <p class="eyebrow"><span class="eyebrow__star" aria-hidden="true">✦</span> 01 · La sélection</p>
-            <h2>Quatre cadeaux.<br><em>Un seul Papa.</em></h2>
-            <p>Clique sur « Je prends celui-là » pour remplir ton panier. C’est comme Amazon, mais avec des blagues et sans algorithme.</p>
+            <h2>Quatre cadeaux.<br><em>Une seule carte bleue.</em></h2>
+            <p class="section-head__intro">Clique sur « Je prends celui-là » pour ajouter le cadeau à ton panier. C’est comme Amazon, mais avec des blagues et sans algorithme.</p>
             <p class="section-note">Prix relevés le 27.11.2026. Ils peuvent changer. Les blagues, non.</p>
           </div>
 
@@ -2172,15 +2172,15 @@
               <div class="gift__body">
                 <p class="gift__kicker">Parfum pour homme · 100 ml</p>
                 <h3>Azzaro Wanted <em>Forever Absolu</em></h3>
-                <p class="gift__pitch">Un parfum qui sent l’encens, le whisky et la vanille. En résumé : le repas de Noël, mais en plus élégant. Il tient 24 heures sur la peau, ce qui est plus que certains de tes discours.</p>
+                <p class="gift__pitch">Un parfum qui sent l’encens, le whisky et la vanille. En résumé : le repas de Noël, mais en plus élégant. Il tient 24 heures sur ma peau, ce qui est plus que certains de mes discours.</p>
                 <ul class="gift__facts">
-                  <li>Tête : encens. Cœur : whisky. Fond : vanille. Conclusion : tu sens bon.</li>
+                  <li>Tête : encens. Cœur : whisky. Fond : vanille. Conclusion : je sens bon.</li>
                   <li>Tenue annoncée : 24 h. Même après la vaisselle.</li>
-                  <li>Le flacon a une forme de trophée. Tu pourras le poser sur la cheminée et dire que c’est toi qui l’as choisi.</li>
+                  <li>Le flacon a une forme de trophée. Je pourrai le poser sur ma commode et dire que c’est toi qui l’as choisi.</li>
                 </ul>
                 <div class="gift__risk">
                   <div class="risk__dots" aria-hidden="true"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></div>
-                  <span class="risk__text">Risque 2/5 · Peut provoquer des compliments</span>
+                  <span class="risk__text">Risque 2/5 · Peut provoquer des compliments (pour moi)</span>
                 </div>
                 <div class="gift__actions">
                   <a class="btn btn--shop btn--block" href="https://www.notino.fr/azzaro/wanted-forever-absolu-parfum-pour-homme/p-16359200/" target="_blank" rel="noopener noreferrer">Voir chez Notino <span aria-hidden="true">↗</span></a>
@@ -2209,15 +2209,15 @@
               <div class="gift__body">
                 <p class="gift__kicker">Montre française · bracelet cuir</p>
                 <h3>LIP <em>Churchill T18</em></h3>
-                <p class="gift__pitch">Une vraie montre. Rectangulaire, française, avec des aiguilles et tout. Pas de notifications, pas de mise à jour, pas de « stockage presque plein ». Juste l’heure. Incroyable, non ?</p>
+                <p class="gift__pitch">Une vraie montre. Rectangulaire, française, avec des aiguilles et tout. Pas de notifications, pas de mise à jour, pas de « stockage presque plein ». Juste l’heure. Ça fait trois ans que je la regarde. Incroyable, non ?</p>
                 <ul class="gift__facts">
-                  <li>Tu dis souvent : « de mon temps, les objets duraient ». C’est l’occasion de prouver que tu avais raison.</li>
-                  <li>Elle va avec tout. Même avec le pull que tu portes depuis 1998.</li>
-                  <li>Garantie 2 ans. Le temps de te convaincre de l’enlever sous la douche.</li>
+                  <li>Tu dis souvent : « de mon temps, les objets duraient ». Prouve-le.</li>
+                  <li>Elle va avec tout. Même avec le pull que tu m’as offert et que je porte pour te faire plaisir.</li>
+                  <li>Garantie 2 ans. Le temps de me convaincre de l’enlever sous la douche.</li>
                 </ul>
                 <div class="gift__risk">
                   <div class="risk__dots" aria-hidden="true"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></div>
-                  <span class="risk__text">Risque 2/5 · Peut te donner envie de parler de mécanique</span>
+                  <span class="risk__text">Risque 2/5 · Peut me donner envie de parler de mécanique</span>
                 </div>
                 <div class="gift__actions">
                   <a class="btn btn--shop btn--block" href="https://lip.fr/fr/churchill/390-lip-churchill-t18-671937" target="_blank" rel="noopener noreferrer">Voir chez LIP <span aria-hidden="true">↗</span></a>
@@ -2246,11 +2246,11 @@
               <div class="gift__body">
                 <p class="gift__kicker">Casque gaming sans fil · blanc</p>
                 <h3>Logitech <em>G PRO X 2</em></h3>
-                <p class="gift__pitch">Pour que tu arrêtes de dire que « le casque du salon grésille ». Sans fil, micro amovible, Bluetooth, USB, jack. Tu vas pouvoir entendre les enfants crier dans Fortnite en très haute fidélité.</p>
+                <p class="gift__pitch">Pour que j’arrête de te dire que le casque du salon grésille. Sans fil, micro amovible, Bluetooth, USB, jack. Je vais pouvoir entendre les autres crier dans Fortnite en très haute fidélité.</p>
                 <ul class="gift__facts">
-                  <li>« Je ne joue pas, je regarde » ne trompe plus personne depuis 2019.</li>
-                  <li>Fonctionne aussi pour regarder le foot sans entendre les commentaires. Ou avec, si tu aimes souffrir.</li>
-                  <li>Micro amovible : tu peux le retirer pour faire semblant de ne pas entendre quand on te demande de sortir les poubelles.</li>
+                  <li>Je pourrai te dire « je ne joue pas, je regarde ». On saura tous les deux que c’est faux.</li>
+                  <li>Tu pourras me l’emprunter pour regarder le foot sans les commentaires. Ou avec, si tu aimes souffrir.</li>
+                  <li>Micro amovible : je peux le retirer pour faire semblant de ne pas t’entendre quand tu me demandes de sortir les poubelles.</li>
                 </ul>
                 <div class="gift__risk">
                   <div class="risk__dots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span><span></span></div>
@@ -2271,9 +2271,9 @@
             <aside class="note-card" aria-label="Note de l’auteur">
               <div class="note-card__quote" aria-hidden="true">“</div>
               <div class="note-card__main">
-                <p>Un conseil de quelqu’un qui te connaît : la montre, tu la garderas plus longtemps que le parfum. Et elle ne se renverse pas.</p>
+                <p>Un conseil de quelqu’un qui me connaît bien : la montre, je la garderai plus longtemps que le parfum. Et elle ne se renverse pas.</p>
                 <div class="note-card__star" aria-hidden="true">✦</div>
-                <p class="note-card__extra">P.S. : si tu prends la montre, je veux bien l’essayer. Juste pour vérifier qu’elle fonctionne.</p>
+                <p class="note-card__extra">P.S. : si tu prends la montre, tu pourras me demander l’heure. Je dirai oui.</p>
               </div>
               <span class="note-card__sign">— Ton enfant, qui a réfléchi 4 secondes</span>
             </aside>
@@ -2295,11 +2295,11 @@
               <div class="gift__body">
                 <p class="gift__kicker">Eau de parfum · 50 ml · si tu pètes un plomb</p>
                 <h3>Tom Ford <em>Tobacco Vanille</em></h3>
-                <p class="gift__pitch">Le parfum qui coûte plus cher que la dinde, le foie gras et le sapin réunis. Il sent le tabac, la vanille et le luxe. C’est Noël en flacon. C’est aussi l’option que tu peux refuser sans culpabiliser.</p>
+                <p class="gift__pitch">Le parfum qui coûte plus cher que la dinde, le foie gras et le sapin réunis. Il sent le tabac, la vanille et le luxe. C’est Noël en flacon. C’est aussi l’option que tu peux refuser sans culpabiliser. Je ne bouderai pas. Enfin, pas longtemps.</p>
 
                 <div class="lockbox" data-lockbox>
                   <div class="lockbox__icon" aria-hidden="true">🔒</div>
-                  <p><strong>Accès réglementé.</strong> Cette zone contient un parfum à 271 €. Elle est réservée aux papas qui ont décidé de ne plus rien se refuser.</p>
+                  <p><strong>Accès réglementé.</strong> Cette zone contient un parfum à 271 €. Elle est réservée aux papas qui ont décidé de faire plaisir à leur enfant. Et tant pis pour le banquier.</p>
                   <button class="btn btn--danger btn--block" type="button" data-unlock>Déverrouiller l’option nucléaire</button>
                 </div>
 
@@ -2307,14 +2307,14 @@
                   <ul class="gift__facts">
                     <li>271 € les 50 ml, soit 5,42 € le millilitre. Le millilitre, Papa.</li>
                     <li>C’est 2,4 fois le prix de la montre. La montre donne l’heure. Le parfum sent la vanille. Chacun ses priorités.</li>
-                    <li>Tu peux le porter pour le réveillon. Les voisins penseront que tu as gagné au loto.</li>
+                    <li>Je pourrai le porter pour le réveillon. Les voisins penseront que tu as gagné au loto.</li>
                   </ul>
                   <div class="gift__risk">
                     <div class="risk__dots" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span></div>
                     <span class="risk__text">Risque 5/5 · Conseil de famille obligatoire</span>
                   </div>
                   <div class="gift__actions">
-                    <a class="btn btn--danger btn--block" href="https://www.sephora.fr/p/tobacco-vanille---eau-de-parfum-P533009.html" target="_blank" rel="noopener noreferrer">Je suis prêt à vendre un rein <span aria-hidden="true">↗</span></a>
+                    <a class="btn btn--danger btn--block" href="https://www.sephora.fr/p/tobacco-vanille---eau-de-parfum-P533009.html" target="_blank" rel="noopener noreferrer">Je pète un plomb et je l’offre <span aria-hidden="true">↗</span></a>
                     <button class="pick" type="button" data-pick="tomford" aria-pressed="false">
                       <span class="pick__box" aria-hidden="true">✓</span>
                       <span class="pick__label">Je prends celui-là</span>
@@ -2334,7 +2334,7 @@
           <div class="section-head">
             <p class="eyebrow"><span class="eyebrow__star" aria-hidden="true">✦</span> 02 · Le passage en caisse</p>
             <h2>Ton panier,<br><em>Papa.</em></h2>
-            <p>Il se met à jour à chaque cadeau coché. Aucun compte à créer. Aucun e-mail. Juste toi, ta carte bleue et ta conscience.</p>
+            <p class="section-head__intro">Il se met à jour à chaque cadeau coché. Aucun compte à créer. Aucun e-mail. Juste toi, ta carte bleue et ta conscience.</p>
           </div>
 
           <div class="receipt">
@@ -2385,7 +2385,7 @@
           <div class="section-head">
             <p class="eyebrow"><span class="eyebrow__star" aria-hidden="true">✦</span> 03 · Le mode d’emploi</p>
             <h2>Tu sais déjà faire,<br><em>mais on ne sait jamais.</em></h2>
-            <p>Quatre étapes. Pas de tutoriel YouTube. Pas de mot de passe oublié. Tu devrais t’en sortir.</p>
+            <p class="section-head__intro">Quatre étapes. Pas de tutoriel YouTube. Pas de mot de passe oublié. Tu devrais t’en sortir.</p>
           </div>
 
           <div class="how-grid">
@@ -2443,7 +2443,7 @@
               </details>
               <details>
                 <summary>Pourquoi le casque est blanc ?</summary>
-                <p>Parce que le noir était en rupture. Et parce que le blanc va bien avec la poussière. C’est un choix de vie.</p>
+                <p>Parce que le noir était en rupture. Et parce que je trouve que le blanc va bien avec ma chambre. C’est un choix de vie.</p>
               </details>
               <details>
                 <summary>Je peux payer en plusieurs fois ?</summary>
