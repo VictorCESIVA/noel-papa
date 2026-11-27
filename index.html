@@ -1,0 +1,3144 @@
+<!DOCTYPE html>
+<html lang="fr" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Papa, j’ai fait un site — Liste de Noël 2026</title>
+  <meta name="description" content="La liste de Noël 2026 de ton enfant : 4 cadeaux, des liens réels, des blagues douteuses et une option nucléaire à 271 €.">
+  <meta name="theme-color" content="#0b1a15">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="author" content="Ton enfant, webmaster du dimanche">
+  <link rel="canonical" href="https://victorcesiva.github.io/noel-papa/">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://victorcesiva.github.io/noel-papa/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Papa, j’ai fait un site.">
+  <meta property="og:description" content="Ma liste de Noël 2026. 4 cadeaux. 1 seule carte bleue. 0 pression.">
+  <meta property="og:image" content="https://victorcesiva.github.io/noel-papa/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Papa, j’ai fait un site — liste de Noël 2026">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,400;0,600;0,900;1,400;1,600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+  <style>
+    /* ============================================================
+       1. VARIABLES & RESET
+       ============================================================ */
+    :root {
+      --bg: #0b1a15;
+      --bg-2: #10241d;
+      --ink: #11241d;
+      --ink-soft: #31463b;
+      --paper: #f7f0e1;
+      --paper-2: #eee4d0;
+      --cream: #f8f1e3;
+      --red: #d9482f;
+      --red-dark: #a72f1d;
+      --gold: #e9b75c;
+      --gold-dark: #b98735;
+      --green: #2e6a4f;
+      --green-light: #3f8a67;
+      --muted: #5f6f64;
+      --line: rgba(17, 36, 29, .18);
+      --line-light: rgba(248, 241, 227, .14);
+      --shadow: 0 18px 44px rgba(0, 0, 0, .28);
+      --radius: 22px;
+      --max: 1120px;
+      --display: "Fraunces", Georgia, "Times New Roman", serif;
+      --sans: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--cream);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+      padding-bottom: calc(104px + env(safe-area-inset-bottom));
+    }
+
+    body.modal-open { overflow: hidden; }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    [hidden] { display: none !important; }
+
+    ::selection { background: var(--red); color: var(--cream); }
+
+    :focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .sr-only {
+      position: absolute !important;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0);
+      white-space: nowrap; border: 0;
+    }
+
+    .skip {
+      position: fixed;
+      top: 10px; left: 10px;
+      z-index: 200;
+      transform: translateY(-200%);
+      background: var(--cream);
+      color: var(--ink);
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .skip:focus { transform: translateY(0); opacity: 1; pointer-events: auto; }
+
+    /* ============================================================
+       2. DÉCOR : NEIGE, GRAIN, FOND
+       ============================================================ */
+    .snow {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .snow span {
+      position: absolute;
+      top: -12vh;
+      left: var(--x);
+      width: var(--s);
+      height: var(--s);
+      border-radius: 50%;
+      background: rgba(248, 241, 227, var(--o));
+      animation: snowfall var(--d) linear var(--delay) infinite;
+      will-change: transform;
+    }
+
+    @keyframes snowfall {
+      0%   { transform: translate3d(0, -12vh, 0); }
+      100% { transform: translate3d(var(--drift), 112vh, 0); }
+    }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      pointer-events: none;
+      opacity: .045;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(58% 42% at 88% 0%, rgba(217, 72, 47, .18), transparent 62%),
+        radial-gradient(52% 40% at 4% 18%, rgba(46, 106, 79, .30), transparent 64%),
+        radial-gradient(80% 55% at 50% 102%, rgba(233, 183, 92, .07), transparent 64%),
+        var(--bg);
+    }
+
+    .site {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ============================================================
+       3. OUTILS & BOUTONS
+       ============================================================ */
+    .wrap {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .section {
+      padding: clamp(64px, 9vw, 112px) 0;
+      position: relative;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 20px;
+      font-family: var(--mono);
+      font-size: 10px;
+      line-height: 1.4;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(248, 241, 227, .62);
+    }
+
+    .eyebrow__star { color: var(--red); font-size: 12px; }
+
+    .eyebrow__dot {
+      width: 7px; height: 7px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 0 4px rgba(217, 72, 47, .16);
+      animation: pulse 2.6s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 4px rgba(217, 72, 47, .16); }
+      50%      { box-shadow: 0 0 0 8px rgba(217, 72, 47, .04); }
+    }
+
+    .section-head {
+      max-width: 760px;
+      margin-bottom: clamp(34px, 5vw, 54px);
+    }
+
+    .section-head h2 {
+      margin: 0 0 18px;
+      font-family: var(--display);
+      font-size: clamp(2.25rem, 6vw, 4.2rem);
+      font-weight: 600;
+      line-height: .98;
+      letter-spacing: -.035em;
+      text-wrap: balance;
+    }
+
+    .section-head h2 em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--gold);
+    }
+
+    .section-head p {
+      max-width: 620px;
+      margin: 0;
+      color: rgba(248, 241, 227, .70);
+      font-size: 1rem;
+    }
+
+    .section-note {
+      margin: 18px 0 0;
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: .05em;
+      line-height: 1.6;
+      color: rgba(248, 241, 227, .42);
+    }
+
+    .js-note {
+      display: none;
+      margin: 0 0 24px;
+      padding: 14px 16px;
+      border: 1px dashed rgba(248, 241, 227, .3);
+      border-radius: 12px;
+      color: rgba(248, 241, 227, .75);
+      font-size: .9rem;
+    }
+    .no-js .js-note { display: block; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 50px;
+      padding: 0 22px;
+      border: 1.5px solid transparent;
+      border-radius: 999px;
+      font-family: var(--sans);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.2;
+      text-align: center;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform .16s ease, box-shadow .16s ease, background .16s ease, border-color .16s ease;
+    }
+
+    .btn:active { transform: translateY(2px); }
+
+    .btn--primary {
+      background: var(--cream);
+      color: var(--ink);
+      border-color: var(--cream);
+      box-shadow: 0 5px 0 rgba(0, 0, 0, .36);
+    }
+
+    .btn--ghost {
+      background: transparent;
+      color: var(--cream);
+      border-color: rgba(248, 241, 227, .34);
+    }
+
+    .btn--shop {
+      background: var(--ink);
+      color: var(--cream);
+      border-color: var(--ink);
+      box-shadow: 0 4px 0 rgba(17, 36, 29, .22);
+    }
+
+    .btn--danger {
+      background: var(--red);
+      color: var(--cream);
+      border-color: #ff8a73;
+      box-shadow: 0 5px 0 #6d1a0f;
+    }
+
+    .btn--outline-dark {
+      background: transparent;
+      color: var(--ink);
+      border-color: rgba(17, 36, 29, .35);
+    }
+
+    .btn--block { width: 100%; }
+
+    @media (hover: hover) {
+      .btn--primary:hover { transform: translateY(-2px); box-shadow: 0 7px 0 rgba(0, 0, 0, .36); }
+      .btn--ghost:hover { background: rgba(248, 241, 227, .08); border-color: rgba(248, 241, 227, .62); }
+      .btn--shop:hover { transform: translateY(-2px); box-shadow: 0 6px 0 rgba(17, 36, 29, .22); }
+      .btn--danger:hover { transform: translateY(-2px); box-shadow: 0 7px 0 #6d1a0f; }
+      .btn--outline-dark:hover { background: rgba(17, 36, 29, .06); border-color: var(--ink); }
+    }
+
+    /* ============================================================
+       4. EN-TÊTE
+       ============================================================ */
+    .site-header {
+      position: relative;
+      z-index: 10;
+      padding-top: 18px;
+    }
+
+    .site-header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+    }
+
+    .brand__star {
+      display: grid;
+      place-items: center;
+      width: 40px; height: 40px;
+      flex: 0 0 auto;
+      border: 1px solid rgba(248, 241, 227, .28);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--gold);
+      font-size: 18px;
+      line-height: 1;
+      transition: transform .3s ease, background .3s ease, border-color .3s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .brand__text {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .brand__text span {
+      color: var(--red);
+      margin: 0 4px;
+    }
+
+    .site-header__meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .site-header__edition {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: .18em;
+      color: rgba(248, 241, 227, .45);
+      white-space: nowrap;
+    }
+
+    .share-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 40px;
+      padding: 8px 14px;
+      border: 1px solid rgba(248, 241, 227, .25);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--cream);
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      -webkit-tap-highlight-color: transparent;
+      transition: background .2s ease, border-color .2s ease;
+    }
+
+    @media (hover: hover) {
+      .brand__star:hover { transform: rotate(72deg) scale(1.08); background: rgba(233, 183, 92, .1); border-color: var(--gold); }
+      .share-btn:hover { background: rgba(248, 241, 227, .08); border-color: rgba(248, 241, 227, .55); }
+    }
+
+    /* ============================================================
+       5. HÉROS
+       ============================================================ */
+    .hero {
+      position: relative;
+      padding: clamp(52px, 8vw, 104px) 0 clamp(46px, 7vw, 84px);
+      overflow: hidden;
+    }
+
+    .hero__inner {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero__star {
+      position: absolute;
+      z-index: 0;
+      top: -80px;
+      right: -40px;
+      color: var(--gold);
+      font-family: var(--display);
+      font-size: 520px;
+      line-height: 1;
+      opacity: .045;
+      transform: rotate(12deg);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .hero__title-wrap {
+      position: relative;
+      padding-bottom: 18px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      max-width: 980px;
+      font-family: var(--display);
+      font-size: clamp(3.1rem, 12.5vw, 8.6rem);
+      font-weight: 600;
+      line-height: .9;
+      letter-spacing: -.045em;
+      text-wrap: balance;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--gold);
+    }
+
+    .hero__scribble {
+      position: absolute;
+      left: 2px;
+      bottom: -4px;
+      width: min(460px, 72%);
+      height: auto;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .hero__lead {
+      max-width: 560px;
+      margin: 24px 0 0;
+      color: rgba(248, 241, 227, .78);
+      font-size: clamp(1.02rem, 2vw, 1.2rem);
+      line-height: 1.6;
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .hero__bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 20px 28px;
+      margin-top: 38px;
+    }
+
+    .countdown {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 13px 16px 14px;
+      border: 1px dashed rgba(248, 241, 227, .25);
+      border-radius: 14px;
+      background: rgba(248, 241, 227, .035);
+    }
+
+    .countdown__label {
+      font-family: var(--mono);
+      font-size: 8px;
+      line-height: 1.2;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+      color: rgba(248, 241, 227, .45);
+    }
+
+    .countdown__clock {
+      display: flex;
+      align-items: flex-end;
+      gap: 9px;
+    }
+
+    .countdown__unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 42px;
+    }
+
+    .countdown__unit strong {
+      font-family: var(--display);
+      font-size: 1.85rem;
+      font-weight: 600;
+      line-height: .9;
+      color: var(--cream);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .countdown__unit small {
+      margin-top: 4px;
+      font-family: var(--mono);
+      font-size: 7px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(248, 241, 227, .42);
+    }
+
+    .countdown__sep {
+      transform: translateY(-3px);
+      font-family: var(--display);
+      font-size: 1.5rem;
+      line-height: 1;
+      color: var(--gold);
+    }
+
+    .hero__micro {
+      margin: 0;
+      padding-bottom: 4px;
+      font-family: var(--mono);
+      font-size: 9px;
+      line-height: 1.8;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: rgba(248, 241, 227, .45);
+    }
+
+    .hero__micro strong { color: rgba(248, 241, 227, .78); font-weight: 400; }
+
+    /* ============================================================
+       6. BANDEAU DÉFILANT
+       ============================================================ */
+    .marquee {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      overflow: hidden;
+      margin: 4px 0 0;
+      padding: 11px 0;
+      background: var(--red);
+      color: var(--cream);
+      border-top: 2px solid #7d1f12;
+      border-bottom: 2px solid #7d1f12;
+      transform: rotate(-1.1deg) scale(1.02);
+    }
+
+    .marquee__track {
+      display: flex;
+      width: max-content;
+      animation: marquee 34s linear infinite;
+    }
+
+    .marquee__group {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding-right: 24px;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .marquee__group span { display: inline-flex; align-items: center; gap: 24px; }
+
+    .marquee__group span::before {
+      content: "✦";
+      color: var(--gold);
+      font-size: 12px;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ============================================================
+       7. CARTES CADEAUX
+       ============================================================ */
+    .gifts { padding-top: clamp(64px, 9vw, 104px); }
+
+    .gift-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    .gift {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--paper);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      border-radius: var(--radius);
+      box-shadow: 8px 8px 0 rgba(0, 0, 0, .28);
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+
+    .gift.is-picked {
+      border-color: var(--green);
+      box-shadow: 8px 8px 0 rgba(46, 106, 79, .52);
+    }
+
+    .gift__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 18px 12px;
+      border-bottom: 1.5px dashed rgba(17, 36, 29, .22);
+    }
+
+    .gift__num, .gift__badge {
+      font-family: var(--mono);
+      font-size: 8.5px;
+      line-height: 1.2;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .gift__num { color: var(--muted); }
+
+    .gift__badge {
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--paper);
+      white-space: nowrap;
+    }
+
+    .gift__badge--danger {
+      background: var(--red);
+      color: var(--cream);
+    }
+
+    .gift__media {
+      position: relative;
+      display: grid;
+      place-items: center;
+      aspect-ratio: 4 / 3;
+      padding: 22px 26px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 45%, #fff 0%, #f4ecdd 68%, #eee3d0 100%);
+    }
+
+    .gift__media::before {
+      content: "";
+      position: absolute;
+      width: 68%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--accent, rgba(217, 72, 47, .08));
+      filter: blur(1px);
+    }
+
+    .gift__media picture {
+      position: absolute;
+      inset: 20px 24px;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gift__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 16px 16px rgba(17, 36, 29, .18));
+      transition: transform .45s ease;
+    }
+
+    .gift__price {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 2;
+      padding: 7px 11px 8px;
+      border: 1px solid #7d1f12;
+      border-radius: 4px;
+      background: var(--red);
+      color: var(--cream);
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.05;
+      transform: rotate(3deg);
+      box-shadow: 2px 3px 0 rgba(17, 36, 29, .34);
+      text-align: center;
+    }
+
+    .gift__price small {
+      display: block;
+      margin-top: 3px;
+      font-size: 7px;
+      font-weight: 400;
+      letter-spacing: .06em;
+      opacity: .86;
+    }
+
+    .gift__body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      padding: 20px 20px 22px;
+    }
+
+    .gift__kicker {
+      margin: 0 0 8px;
+      font-family: var(--mono);
+      font-size: 8.5px;
+      line-height: 1.4;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .gift__body h3 {
+      margin: 0 0 12px;
+      font-family: var(--display);
+      font-size: clamp(1.55rem, 2.5vw, 1.92rem);
+      font-weight: 600;
+      line-height: 1.02;
+      letter-spacing: -.025em;
+    }
+
+    .gift__body h3 em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--green);
+    }
+
+    .gift__pitch {
+      margin: 0 0 16px;
+      color: var(--ink-soft);
+      font-size: .95rem;
+      line-height: 1.55;
+    }
+
+    .gift__facts {
+      display: grid;
+      gap: 7px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+      color: #3d5045;
+      font-size: .85rem;
+      line-height: 1.45;
+    }
+
+    .gift__facts li {
+      position: relative;
+      padding-left: 19px;
+    }
+
+    .gift__facts li::before {
+      content: "✦";
+      position: absolute;
+      top: 0;
+      left: 0;
+      color: var(--red);
+      font-size: .8em;
+      line-height: 1.5;
+    }
+
+    .gift__risk {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(17, 36, 29, .18);
+    }
+
+    .risk__dots {
+      display: flex;
+      gap: 4px;
+      flex: 0 0 auto;
+    }
+
+    .risk__dots span {
+      width: 7px; height: 7px;
+      border: 1px solid var(--red);
+      border-radius: 50%;
+      background: transparent;
+    }
+
+    .risk__dots span.on { background: var(--red); }
+
+    .risk__text {
+      font-family: var(--mono);
+      font-size: 8px;
+      line-height: 1.45;
+      letter-spacing: .03em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .gift__actions {
+      display: grid;
+      gap: 9px;
+      margin-top: 15px;
+    }
+
+    .pick {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 50px;
+      padding: 8px 14px;
+      border: 1.5px solid var(--ink);
+      border-radius: 12px;
+      background: transparent;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      -webkit-tap-highlight-color: transparent;
+      transition: background .16s ease, color .16s ease, border-color .16s ease, transform .16s ease;
+    }
+
+    .pick__box {
+      display: grid;
+      place-items: center;
+      width: 20px; height: 20px;
+      flex: 0 0 auto;
+      border: 1.5px solid currentColor;
+      border-radius: 5px;
+      color: transparent;
+      font-size: 12px;
+      line-height: 1;
+    }
+
+    .pick[aria-pressed="true"] {
+      background: var(--green);
+      border-color: var(--green);
+      color: var(--cream);
+    }
+
+    .pick[aria-pressed="true"] .pick__box {
+      border-color: rgba(255, 255, 255, .62);
+      background: rgba(255, 255, 255, .14);
+      color: var(--cream);
+    }
+
+    @media (hover: hover) {
+      .pick:hover { background: rgba(17, 36, 29, .06); }
+      .pick[aria-pressed="true"]:hover { background: #275c44; }
+    }
+
+    .stamp {
+      position: absolute;
+      top: 33%;
+      right: 7%;
+      z-index: 5;
+      pointer-events: none;
+      opacity: 0;
+      transform: rotate(-13deg) scale(.72);
+      border: 3px double var(--red);
+      border-radius: 6px;
+      padding: 9px 13px;
+      background: rgba(247, 240, 225, .78);
+      color: var(--red);
+      font-family: var(--display);
+      font-size: 25px;
+      font-weight: 900;
+      line-height: .88;
+      letter-spacing: .015em;
+      text-align: center;
+      text-transform: uppercase;
+      transition: opacity .2s ease, transform .34s cubic-bezier(.2, 1.6, .4, 1);
+    }
+
+    .gift.is-picked .stamp {
+      opacity: .93;
+      transform: rotate(-13deg) scale(1);
+    }
+
+    .stamp--danger { border-color: var(--red); color: var(--red); }
+
+    /* Carte note */
+    .note-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 0;
+      padding: 26px 20px 20px;
+      border: 1.5px solid var(--ink);
+      border-radius: 5px 20px 5px 20px;
+      background: var(--gold);
+      color: var(--ink);
+      box-shadow: 8px 8px 0 rgba(0, 0, 0, .28);
+    }
+
+    .note-card::before {
+      content: "";
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      width: 82px;
+      height: 24px;
+      transform: translateX(-50%) rotate(-2deg);
+      border: 1px solid rgba(17, 36, 29, .18);
+      background: rgba(247, 240, 225, .55);
+    }
+
+    .note-card__quote {
+      height: 18px;
+      color: rgba(17, 36, 29, .48);
+      font-family: var(--display);
+      font-size: 2.4rem;
+      line-height: .6;
+    }
+
+    .note-card p {
+      margin: 0;
+      font-family: var(--display);
+      font-size: 1.08rem;
+      line-height: 1.2;
+      letter-spacing: -.02em;
+    }
+
+    .note-card__main {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+      padding: 10px 0;
+    }
+
+    .note-card__star {
+      color: rgba(17, 36, 29, .16);
+      font-family: var(--display);
+      font-size: 2.8rem;
+      line-height: .7;
+      text-align: center;
+      user-select: none;
+    }
+
+    .note-card .note-card__extra {
+      font-family: var(--sans);
+      font-size: .82rem;
+      line-height: 1.55;
+      letter-spacing: 0;
+      color: rgba(17, 36, 29, .64);
+    }
+
+    .note-card__sign {
+      margin-top: 14px;
+      font-family: var(--mono);
+      font-size: 8px;
+      line-height: 1.6;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      opacity: .68;
+    }
+
+    /* Option nucléaire */
+    .gift--nuclear {
+      background: #111a15;
+      color: var(--cream);
+      border-color: #3a2a20;
+      box-shadow: 8px 8px 0 rgba(217, 72, 47, .34);
+    }
+
+    .gift--nuclear.is-picked {
+      border-color: var(--red);
+      box-shadow: 8px 8px 0 rgba(217, 72, 47, .62);
+    }
+
+    .hazard {
+      height: 11px;
+      flex: 0 0 auto;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--gold) 0 12px,
+        #111a15 12px 24px
+      );
+      border-bottom: 1px solid rgba(248, 241, 227, .12);
+    }
+
+    .gift--nuclear .gift__top { border-color: rgba(248, 241, 227, .16); }
+    .gift--nuclear .gift__num { color: rgba(248, 241, 227, .45); }
+
+    .gift--nuclear .gift__media {
+      background: radial-gradient(circle at 50% 44%, #fff 0%, #f2e8d6 68%, #eadfcb 100%);
+    }
+
+    .gift--nuclear .gift__media::before { background: rgba(217, 72, 47, .26); }
+
+    .gift--nuclear .gift__media img {
+      filter: drop-shadow(0 18px 20px rgba(17, 36, 29, .26));
+    }
+
+    .gift--nuclear .gift__media { aspect-ratio: 1 / 1; }
+
+    .gift--nuclear .gift__price {
+      border-color: #a97a2f;
+      background: var(--gold);
+      color: var(--ink);
+      box-shadow: 2px 3px 0 rgba(0, 0, 0, .55);
+    }
+
+    .gift--nuclear .gift__kicker { color: rgba(248, 241, 227, .44); }
+    .gift--nuclear .gift__body h3 { color: var(--cream); }
+    .gift--nuclear .gift__body h3 em { color: var(--gold); }
+    .gift--nuclear .gift__pitch { color: rgba(248, 241, 227, .72); }
+    .gift--nuclear .gift__facts { color: rgba(248, 241, 227, .68); }
+    .gift--nuclear .gift__facts li::before { color: var(--gold); }
+    .gift--nuclear .gift__risk { border-color: rgba(248, 241, 227, .15); }
+    .gift--nuclear .risk__text { color: rgba(248, 241, 227, .48); }
+
+    .lockbox {
+      margin: 4px 0 4px;
+      padding: 20px 18px;
+      border: 1px dashed rgba(248, 241, 227, .26);
+      border-radius: 14px;
+      background: rgba(248, 241, 227, .045);
+      text-align: center;
+    }
+
+    .lockbox__icon {
+      margin-bottom: 7px;
+      font-size: 26px;
+      line-height: 1;
+    }
+
+    .lockbox p {
+      margin: 0 0 16px;
+      color: rgba(248, 241, 227, .66);
+      font-size: .84rem;
+      line-height: 1.5;
+    }
+
+    .lockbox strong { color: var(--cream); }
+
+    .gift__secret.is-revealed { animation: reveal .5s ease both; }
+
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .gift--nuclear .pick { border-color: rgba(248, 241, 227, .4); color: var(--cream); }
+    .gift--nuclear .pick[aria-pressed="true"] { background: var(--red); border-color: var(--red); }
+    .gift--nuclear .pick[aria-pressed="true"] .pick__box { border-color: rgba(255, 255, 255, .7); }
+
+    @media (hover: hover) {
+      .gift--nuclear .pick:hover { background: rgba(248, 241, 227, .08); }
+      .gift--nuclear .pick[aria-pressed="true"]:hover { background: #c13d26; }
+    }
+
+    /* ============================================================
+       8. PASSAGE EN CAISSE
+       ============================================================ */
+    .recap {
+      position: relative;
+      z-index: 3;
+      padding: clamp(58px, 8vw, 92px) 0 clamp(52px, 7vw, 80px);
+      border-top: 3px solid var(--ink);
+      border-bottom: 3px solid var(--ink);
+      background-color: var(--paper-2);
+      background-image: radial-gradient(rgba(17, 36, 29, .10) .8px, transparent .8px);
+      background-size: 17px 17px;
+      color: var(--ink);
+    }
+
+    .recap .eyebrow { color: rgba(17, 36, 29, .56); }
+    .recap .eyebrow__star { color: var(--green); }
+    .recap .section-head h2 em { color: var(--green); }
+    .recap .section-head p { color: rgba(17, 36, 29, .68); }
+
+    .receipt {
+      position: relative;
+      width: 100%;
+      max-width: 620px;
+      margin: 0 auto;
+      padding: 24px 20px 22px;
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      background: #fffaef;
+      box-shadow: 10px 10px 0 rgba(17, 36, 29, .13);
+    }
+
+    .receipt::before {
+      content: "";
+      position: absolute;
+      top: -8px;
+      left: 14px;
+      right: 14px;
+      height: 8px;
+      background: radial-gradient(circle at 4px 0, transparent 4px, #fffaef 4.5px) 0 0 / 12px 8px repeat-x;
+    }
+
+    .receipt__head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 13px;
+      border-bottom: 1.5px solid var(--ink);
+      font-family: var(--mono);
+      font-size: 8px;
+      line-height: 1.6;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .receipt__lines { min-height: 84px; }
+
+    .receipt__line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 0;
+      border-bottom: 1px dotted rgba(17, 36, 29, .28);
+    }
+
+    .receipt__line-name {
+      flex: 1;
+      min-width: 0;
+      color: var(--ink);
+      font-size: 13px;
+      line-height: 1.35;
+      text-decoration: none;
+    }
+
+    .receipt__line-name:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    .receipt__line-num {
+      display: inline-block;
+      min-width: 18px;
+      margin-right: 5px;
+      font-family: var(--mono);
+      font-size: 9px;
+      color: var(--muted);
+    }
+
+    .receipt__line-price {
+      flex: 0 0 auto;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .receipt__line-x {
+      display: grid;
+      place-items: center;
+      width: 28px; height: 28px;
+      flex: 0 0 auto;
+      padding: 0;
+      border: 1px solid rgba(17, 36, 29, .25);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .receipt__line-x:hover { border-color: var(--red); color: var(--red); }
+
+    .receipt__empty {
+      padding: 22px 12px;
+      border: 1px dashed rgba(17, 36, 29, .25);
+      border-radius: 8px;
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .receipt__empty em {
+      font-family: var(--display);
+      font-size: 1.15rem;
+      color: var(--ink);
+    }
+
+    .receipt__totals {
+      display: grid;
+      gap: 5px;
+      margin-top: 15px;
+      font-family: var(--mono);
+      font-size: 10px;
+      line-height: 1.6;
+    }
+
+    .receipt__totals > div {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .receipt__totals span:last-child { text-align: right; }
+
+    .receipt__totals .is-total {
+      margin-top: 7px;
+      padding-top: 11px;
+      border-top: 2px solid var(--ink);
+      font-family: var(--display);
+      font-size: 1.65rem;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -.02em;
+    }
+
+    .receipt__totals .is-total span:last-child { font-family: var(--mono); font-size: 1.15rem; font-weight: 700; }
+
+    .gauge { margin: 18px 0 4px; }
+
+    .gauge__top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 6px;
+      font-family: var(--mono);
+      font-size: 7.5px;
+      line-height: 1.4;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .gauge__track {
+      position: relative;
+      height: 10px;
+      overflow: hidden;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      background: #e3d7c3;
+    }
+
+    .gauge__fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--green), var(--gold) 58%, var(--red));
+      transition: width .55s cubic-bezier(.2, .8, .3, 1);
+    }
+
+    .gauge__labels {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 5px;
+      font-family: var(--mono);
+      font-size: 7px;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: rgba(17, 36, 29, .48);
+    }
+
+    .receipt__quote {
+      min-height: 48px;
+      margin: 16px 0 0;
+      padding-left: 12px;
+      border-left: 3px solid var(--red);
+      color: var(--ink-soft);
+      font-family: var(--display);
+      font-size: 1.06rem;
+      font-style: italic;
+      line-height: 1.35;
+    }
+
+    .receipt__actions {
+      display: grid;
+      gap: 9px;
+      margin-top: 18px;
+    }
+
+    .receipt__fine {
+      margin: 14px 0 0;
+      font-family: var(--mono);
+      font-size: 7.5px;
+      line-height: 1.7;
+      letter-spacing: .02em;
+      text-align: center;
+      color: rgba(17, 36, 29, .48);
+    }
+
+    .receipt__nojs {
+      display: none;
+      margin: 12px 0 0;
+      font-size: .8rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    .no-js .receipt__nojs { display: block; }
+    .no-js .receipt__actions { display: none; }
+
+    /* ============================================================
+       9. MODE D'EMPLOI & FAQ
+       ============================================================ */
+    .how-grid {
+      display: grid;
+      gap: 40px;
+    }
+
+    .how-title {
+      margin: 0 0 6px;
+      font-family: var(--display);
+      font-size: 1.45rem;
+      font-weight: 600;
+      letter-spacing: -.02em;
+    }
+
+    .steps {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .steps li {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 14px;
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(248, 241, 227, .12);
+    }
+
+    .steps li:first-child { border-top: 1px solid rgba(248, 241, 227, .12); }
+
+    .step__num {
+      padding-top: 3px;
+      color: var(--gold);
+      font-family: var(--display);
+      font-size: 1.7rem;
+      font-style: italic;
+      line-height: 1;
+    }
+
+    .steps h3 {
+      margin: 0 0 5px;
+      font-size: .98rem;
+      line-height: 1.35;
+      font-weight: 700;
+    }
+
+    .steps p {
+      margin: 0;
+      color: rgba(248, 241, 227, .62);
+      font-size: .88rem;
+      line-height: 1.55;
+    }
+
+    .faq__title {
+      margin: 0 0 16px;
+      font-family: var(--display);
+      font-size: 1.45rem;
+      font-weight: 600;
+      letter-spacing: -.02em;
+    }
+
+    .faq details {
+      margin-bottom: 9px;
+      padding: 0 16px;
+      border: 1px solid rgba(248, 241, 227, .14);
+      border-radius: 12px;
+      background: rgba(248, 241, 227, .035);
+      transition: border-color .2s ease, background .2s ease;
+    }
+
+    .faq details[open] {
+      border-color: rgba(233, 183, 92, .42);
+      background: rgba(248, 241, 227, .055);
+    }
+
+    .faq summary {
+      position: relative;
+      padding: 15px 30px 15px 0;
+      cursor: pointer;
+      list-style: none;
+      font-size: .91rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .faq summary::-webkit-details-marker { display: none; }
+
+    .faq summary::after {
+      content: "+";
+      position: absolute;
+      top: 50%;
+      right: 0;
+      transform: translateY(-50%);
+      color: var(--gold);
+      font-family: var(--mono);
+      font-size: 17px;
+      font-weight: 400;
+      line-height: 1;
+      transition: transform .2s ease;
+    }
+
+    .faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+
+    .faq details p {
+      margin: 0 0 16px;
+      color: rgba(248, 241, 227, .64);
+      font-size: .88rem;
+      line-height: 1.6;
+    }
+
+    /* ============================================================
+       10. CERTIFICAT
+       ============================================================ */
+    .certificate-section {
+      padding: clamp(58px, 8vw, 96px) 0;
+      border-top: 1px solid rgba(248, 241, 227, .1);
+    }
+
+    .certificate {
+      position: relative;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 38px 22px 30px;
+      border: 2px solid var(--ink);
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow:
+        0 0 0 7px var(--paper),
+        0 0 0 9px var(--ink),
+        0 24px 60px rgba(0, 0, 0, .38);
+      text-align: center;
+    }
+
+    .certificate__eyebrow {
+      margin: 0 0 18px;
+      font-family: var(--mono);
+      font-size: 8px;
+      line-height: 1.6;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .certificate h2 {
+      margin: 0 0 18px;
+      font-family: var(--display);
+      font-size: clamp(2rem, 6vw, 3.4rem);
+      font-weight: 600;
+      line-height: .96;
+      letter-spacing: -.035em;
+    }
+
+    .certificate h2 em { font-style: italic; font-weight: 400; color: var(--red); }
+
+    .certificate__body {
+      max-width: 560px;
+      margin: 0 auto;
+      font-size: .96rem;
+      line-height: 1.6;
+      color: var(--ink-soft);
+    }
+
+    .certificate__body strong { color: var(--ink); }
+
+    .certificate__sign {
+      display: inline-block;
+      margin-top: 26px;
+      padding-top: 7px;
+      border-top: 1px solid rgba(17, 36, 29, .45);
+      font-family: var(--display);
+      font-size: 1.32rem;
+      font-style: italic;
+      line-height: 1.3;
+    }
+
+    .certificate__seal {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 82px; height: 82px;
+      margin: 22px auto 0;
+      border: 2px solid var(--red);
+      border-radius: 50%;
+      color: var(--red);
+      transform: rotate(-11deg);
+      font-family: var(--mono);
+      font-size: 7px;
+      line-height: 1.35;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .certificate__seal span {
+      font-size: 16px;
+      line-height: 1;
+      margin-bottom: 3px;
+    }
+
+    .certificate__fine {
+      margin: 22px 0 0;
+      font-family: var(--mono);
+      font-size: 7px;
+      line-height: 1.7;
+      letter-spacing: .02em;
+      color: rgba(17, 36, 29, .5);
+    }
+
+    /* ============================================================
+       11. FIN & PIED DE PAGE
+       ============================================================ */
+    .outro {
+      padding: clamp(70px, 11vw, 130px) 0 60px;
+      text-align: center;
+    }
+
+    .outro .eyebrow { justify-content: center; }
+
+    .outro h2 {
+      margin: 0 auto 20px;
+      max-width: 900px;
+      font-family: var(--display);
+      font-size: clamp(3rem, 11vw, 7.6rem);
+      font-weight: 600;
+      line-height: .88;
+      letter-spacing: -.045em;
+      text-wrap: balance;
+    }
+
+    .outro h2 em { font-style: italic; font-weight: 400; color: var(--gold); }
+
+    .outro__text {
+      max-width: 560px;
+      margin: 0 auto;
+      color: rgba(248, 241, 227, .7);
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+
+    .outro__star {
+      margin: 0 0 24px;
+      color: var(--red);
+      font-size: 14px;
+      letter-spacing: .6em;
+    }
+
+    .outro__actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .outro__ps {
+      max-width: 470px;
+      margin: 32px auto 0;
+      color: rgba(248, 241, 227, .42);
+      font-size: .82rem;
+      font-style: italic;
+      line-height: 1.65;
+    }
+
+    .footer {
+      padding: 30px 0 46px;
+      border-top: 1px solid rgba(248, 241, 227, .1);
+    }
+
+    .footer__top {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .footer__line {
+      margin: 0;
+      font-size: .9rem;
+      color: rgba(248, 241, 227, .62);
+    }
+
+    .footer__fine {
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 7.5px;
+      line-height: 1.8;
+      letter-spacing: .02em;
+      color: rgba(248, 241, 227, .36);
+    }
+
+    .footer__meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(248, 241, 227, .08);
+      font-family: var(--mono);
+      font-size: 8px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: rgba(248, 241, 227, .38);
+    }
+
+    .footer__meta a { text-decoration: none; }
+    .footer__meta a:hover { color: var(--cream); }
+
+    /* ============================================================
+       12. PANIER FIXE
+       ============================================================ */
+    .cartbar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      pointer-events: none;
+    }
+
+    .cartbar__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 9px 10px 9px 16px;
+      border: 1.5px solid var(--ink);
+      border-radius: 18px;
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .38), 0 4px 0 rgba(0, 0, 0, .2);
+      pointer-events: auto;
+    }
+
+    .cartbar__left {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      line-height: 1.25;
+    }
+
+    .cartbar__label {
+      font-family: var(--mono);
+      font-size: 7px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .cartbar__count {
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .cartbar__right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 0 0 auto;
+    }
+
+    .cartbar__total {
+      font-family: var(--mono);
+      font-size: 1.22rem;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -.02em;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cartbar__cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 42px;
+      padding: 0 13px;
+      border-radius: 12px;
+      background: var(--ink);
+      color: var(--cream);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.2;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .cartbar__cta-short { display: inline; }
+    .cartbar__cta-long { display: none; }
+
+    .cartbar.has-items .cartbar__inner { border-color: var(--green); }
+    .cartbar.has-nuclear .cartbar__total { color: var(--red); }
+
+    .cartbar.bump .cartbar__inner { animation: bump .34s ease; }
+
+    @keyframes bump {
+      0%   { transform: scale(1); }
+      45%  { transform: scale(1.018); }
+      100% { transform: scale(1); }
+    }
+
+    /* ============================================================
+       13. MODALE
+       ============================================================ */
+    .modal {
+      width: calc(100% - 32px);
+      max-width: 540px;
+      max-height: calc(100vh - 32px);
+      max-height: calc(100dvh - 32px);
+      margin: auto;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      overflow: visible;
+    }
+
+    .modal::backdrop {
+      background: rgba(4, 10, 8, .82);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+    }
+
+    .modal[open] { animation: modal-in .25s ease both; }
+
+    @keyframes modal-in {
+      from { opacity: 0; transform: translateY(12px) scale(.98); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal__card {
+      position: relative;
+      max-height: calc(100vh - 32px);
+      max-height: calc(100dvh - 32px);
+      overflow: auto;
+      overscroll-behavior: contain;
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+      background: var(--paper);
+      box-shadow: 12px 12px 0 rgba(0, 0, 0, .4);
+    }
+
+    .modal__hazard {
+      height: 11px;
+      background: repeating-linear-gradient(-45deg, var(--red) 0 12px, var(--ink) 12px 24px);
+    }
+
+    .modal__body { padding: 26px 22px 22px; }
+
+    .modal__kicker {
+      margin: 0 0 10px;
+      padding-right: 38px;
+      font-family: var(--mono);
+      font-size: 8px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+
+    .modal h2 {
+      margin: 0 0 14px;
+      font-family: var(--display);
+      font-size: clamp(1.9rem, 6vw, 2.5rem);
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -.03em;
+    }
+
+    .modal p {
+      margin: 0 0 14px;
+      color: var(--ink-soft);
+      font-size: .93rem;
+      line-height: 1.6;
+    }
+
+    .modal p strong { color: var(--ink); }
+
+    .modal__small {
+      font-family: var(--mono);
+      font-size: 8px !important;
+      line-height: 1.7 !important;
+      letter-spacing: .02em;
+      color: var(--muted) !important;
+    }
+
+    .modal__actions {
+      display: grid;
+      gap: 9px;
+      margin-top: 20px;
+    }
+
+    .modal__x {
+      position: absolute;
+      top: 18px;
+      right: 16px;
+      display: grid;
+      place-items: center;
+      width: 34px; height: 34px;
+      padding: 0;
+      border: 1px solid rgba(17, 36, 29, .25);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--ink);
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .modal__x:hover { border-color: var(--red); color: var(--red); }
+
+    /* ============================================================
+       14. TOAST & CONFETTIS
+       ============================================================ */
+    .toast {
+      position: fixed;
+      left: 50%;
+      top: calc(14px + env(safe-area-inset-top));
+      z-index: 110;
+      max-width: calc(100vw - 32px);
+      padding: 11px 17px;
+      border: 1px solid rgba(248, 241, 227, .22);
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--cream);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, .4);
+      font-size: 12px;
+      line-height: 1.4;
+      text-align: center;
+      opacity: 0;
+      transform: translate(-50%, -16px);
+      pointer-events: none;
+      transition: opacity .22s ease, transform .22s ease;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .confetti {
+      position: fixed;
+      z-index: 120;
+      width: 8px;
+      height: 8px;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    /* ============================================================
+       15. RESPONSIVE
+       ============================================================ */
+    @media (max-width: 520px) {
+      .site-header__edition { display: none; }
+      .share-btn { padding: 8px 11px; }
+      .hero__star { font-size: 340px; top: -40px; right: -80px; }
+      .countdown { width: 100%; }
+      .countdown__clock { justify-content: space-between; gap: 4px; }
+      .countdown__unit { min-width: 0; flex: 1; }
+      .hero__bottom { gap: 14px; }
+      .hero__micro { width: 100%; }
+      .receipt { padding: 22px 16px 20px; }
+      .receipt__head { font-size: 7px; }
+      .receipt__totals .is-total { font-size: 1.45rem; }
+      .receipt__totals .is-total span:last-child { font-size: 1rem; }
+      .gift__media { padding: 18px 20px; }
+      .gift__price { top: 11px; right: 11px; }
+      .stamp { font-size: 21px; }
+      .cartbar__total { font-size: 1.3rem; }
+      .cartbar__cta { padding: 0 11px; font-size: 11px; }
+      .cartbar__label { font-size: 6.5px; letter-spacing: .1em; }
+      .cartbar__label-extra { display: none; }
+    }
+
+    @media (min-width: 560px) {
+      .cartbar__cta-short { display: none; }
+      .cartbar__cta-long { display: inline; }
+    }
+
+    @media (min-width: 700px) {
+      .wrap { padding: 0 28px; }
+      .site-header { padding-top: 24px; }
+      .gift-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
+      .gift--nuclear { grid-column: 1 / -1; }
+      .gift:nth-child(odd) { transform: rotate(-.3deg); }
+      .gift:nth-child(even) { transform: rotate(.3deg); }
+      .gift--nuclear { transform: none; }
+      .gift__body { padding: 22px 22px 24px; }
+      .receipt { padding: 28px 26px 24px; }
+      .receipt__actions { grid-template-columns: 1.2fr 1fr; }
+      .how-grid { grid-template-columns: 1fr 1fr; gap: 48px; }
+      .certificate { padding: 48px 48px 36px; }
+      .certificate__seal {
+        position: absolute;
+        right: 26px;
+        bottom: 26px;
+        margin: 0;
+      }
+      .footer__top {
+        flex-direction: row;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      /* La note devient un bandeau horizontal */
+      .note-card {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        min-height: 0;
+        padding: 24px 28px;
+        transform: none;
+      }
+      .note-card__quote { display: none; }
+      .note-card__main {
+        flex: 1;
+        flex-direction: row;
+        align-items: center;
+        gap: 22px;
+        padding: 0;
+      }
+      .note-card__main p { max-width: 720px; font-size: 1.3rem; line-height: 1.15; }
+      .note-card__star { flex: 0 0 auto; font-size: 2.6rem; }
+      .note-card .note-card__extra { display: none; }
+      .note-card__sign { flex: 0 0 auto; max-width: 190px; margin: 0; text-align: right; line-height: 1.5; }
+    }
+
+    /* Entre 700 et 999 px : la troisième carte passe en pleine largeur
+       pour éviter une case vide à côté d'elle. */
+    @media (min-width: 700px) and (max-width: 999px) {
+      #gift-logitech {
+        grid-column: 1 / -1;
+        transform: none;
+        display: grid;
+        grid-template-columns: .9fr 1.1fr;
+        grid-template-rows: auto 1fr;
+      }
+      #gift-logitech .gift__top { grid-column: 1 / -1; }
+      #gift-logitech .gift__media {
+        grid-column: 1;
+        grid-row: 2;
+        aspect-ratio: auto;
+        min-height: 400px;
+        height: 100%;
+      }
+      #gift-logitech .gift__body { grid-column: 2; grid-row: 2; }
+      #gift-logitech .gift__media picture { inset: 26px 30px; }
+      #gift-logitech .stamp { top: 24%; right: 5%; }
+    }
+
+    /* Trois cartes côte à côte sur grand écran */
+    @media (min-width: 1000px) {
+      .gift-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .gift--nuclear { grid-column: 1 / -1; }
+      .note-card { grid-column: 1 / -1; }
+    }
+
+    @media (min-width: 900px) {
+      .gift--nuclear {
+        display: grid;
+        grid-template-columns: .9fr 1.1fr;
+        grid-template-rows: auto auto 1fr;
+      }
+      .gift--nuclear .hazard { grid-column: 1 / -1; }
+      .gift--nuclear .gift__top { grid-column: 1 / -1; }
+      .gift--nuclear .gift__media {
+        grid-column: 1;
+        grid-row: 3;
+        aspect-ratio: auto;
+        min-height: 430px;
+        height: 100%;
+      }
+      .gift--nuclear .gift__media picture { inset: 26px 30px; }
+      .gift--nuclear .gift__body {
+        grid-column: 2;
+        grid-row: 3;
+        padding: 30px 34px 30px;
+      }
+      .gift--nuclear .gift__media img { max-height: 470px; }
+      .gift--nuclear .stamp { top: 24%; right: 5%; }
+      .hero__lead { margin-top: 28px; }
+    }
+
+    @media (min-width: 1100px) {
+      .hero__title-wrap { padding-bottom: 26px; }
+      .hero__scribble { width: min(560px, 60%); }
+    }
+
+    @media (max-height: 680px) {
+      .modal__body { padding: 18px 18px 16px; }
+      .modal h2 { margin-bottom: 8px; font-size: 1.7rem; }
+      .modal p { margin-bottom: 8px; font-size: .84rem; line-height: 1.48; }
+      .modal__small { display: none; }
+      .modal__actions { margin-top: 12px; gap: 7px; }
+      .modal__actions .btn { min-height: 44px; font-size: 14px; }
+      .modal__x { top: 12px; right: 12px; width: 30px; height: 30px; }
+    }
+
+    /* ============================================================
+       16. MOUVEMENT RÉDUIT
+       ============================================================ */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .001ms !important;
+      }
+      .snow { display: none; }
+      .marquee__track { animation: none; }
+    }
+
+    /* ============================================================
+       17. SANS JAVASCRIPT
+       ============================================================ */
+    .no-js .cartbar { display: none; }
+    .no-js .lockbox { display: none; }
+    .no-js .gift__secret[hidden] { display: block !important; }
+    .no-js .pick { display: none; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+
+  <div class="snow" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap site-header__inner">
+        <a class="brand" href="#top" aria-label="Retour en haut">
+          <span class="brand__text">NOËL<span>·</span>PAPA</span>
+        </a>
+        <div class="site-header__meta">
+          <span class="site-header__edition">Édition 2026</span>
+          <button class="brand__star" type="button" data-star aria-label="Étoile mystérieuse">★</button>
+          <button class="share-btn" type="button" data-share>
+            Partager <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="wrap hero__inner">
+          <span class="hero__star" aria-hidden="true">✦</span>
+          <p class="eyebrow">
+            <span class="eyebrow__dot" aria-hidden="true"></span>
+            Dossier 2026
+            <span aria-hidden="true">·</span>
+            Confidentiel
+          </p>
+          <div class="hero__title-wrap">
+            <h1>Papa,<br><em>j’ai fait un site.</em></h1>
+            <svg class="hero__scribble" viewBox="0 0 460 20" fill="none" aria-hidden="true">
+              <path d="M4 12C62 3 120 18 180 9C240 0 300 17 360 9C400 4 432 7 456 11" stroke="#d9482f" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <p class="hero__lead">
+            Pour ma liste de Noël. Oui, un site entier. Non, je n’avais pas que ça à faire. Enfin si.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#cadeaux">Voir les 4 cadeaux <span aria-hidden="true">↓</span></a>
+            <a class="btn btn--ghost" href="#notice">Mode d’emploi</a>
+          </div>
+
+          <div class="hero__bottom">
+            <div class="countdown" aria-label="Compte à rebours avant Noël">
+              <span class="countdown__label" id="countdown-label">Avant le grand jour</span>
+              <div class="countdown__clock">
+                <span class="countdown__unit"><strong id="cd-days">--</strong><small>jours</small></span>
+                <span class="countdown__sep" aria-hidden="true">:</span>
+                <span class="countdown__unit"><strong id="cd-hours">--</strong><small>heures</small></span>
+                <span class="countdown__sep" aria-hidden="true">:</span>
+                <span class="countdown__unit"><strong id="cd-minutes">--</strong><small>min</small></span>
+                <span class="countdown__sep" aria-hidden="true">:</span>
+                <span class="countdown__unit"><strong id="cd-seconds">--</strong><small>sec</small></span>
+              </div>
+            </div>
+            <p class="hero__micro">
+              4 cadeaux · jusqu’à <strong>744 €</strong> · 0 compte à créer<br>
+              Livraison avant Noël si tu t’y prends maintenant.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <div class="marquee__group">
+            <span>Prix réels</span><span>Liens qui marchent (normalement)</span><span>Blagues douteuses</span><span>4 cadeaux</span><span>1 Papa</span><span>0 pression</span>
+          </div>
+          <div class="marquee__group">
+            <span>Prix réels</span><span>Liens qui marchent (normalement)</span><span>Blagues douteuses</span><span>4 cadeaux</span><span>1 Papa</span><span>0 pression</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="section gifts" id="cadeaux">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow"><span class="eyebrow__star" aria-hidden="true">✦</span> 01 · La sélection</p>
+            <h2>Quatre cadeaux.<br><em>Un seul Papa.</em></h2>
+            <p>Clique sur « Je prends celui-là » pour remplir ton panier. C’est comme Amazon, mais avec des blagues et sans algorithme.</p>
+            <p class="section-note">Prix relevés le 27.11.2026. Ils peuvent changer. Les blagues, non.</p>
+          </div>
+
+          <p class="js-note">Le panier interactif a besoin de JavaScript. Les liens vers les boutiques, eux, fonctionnent très bien. Et tu peux toujours cocher avec un stylo.</p>
+
+          <div class="gift-grid">
+            <!-- 01 · AZZARO -->
+            <article class="gift" id="gift-azzaro" data-id="azzaro" style="--accent: rgba(233, 183, 92, .28);">
+              <div class="gift__top">
+                <span class="gift__num">Lot n°01</span>
+                <span class="gift__badge">Valeur sûre</span>
+              </div>
+              <div class="gift__media">
+                <span class="gift__price">114 €<small>chez Notino</small></span>
+                <picture>
+                  <source srcset="assets/azzaro.webp" type="image/webp">
+                  <img src="assets/azzaro.png" alt="Flacon de parfum Azzaro Wanted Forever Absolu" width="421" height="661" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <div class="gift__body">
+                <p class="gift__kicker">Parfum pour homme · 100 ml</p>
+                <h3>Azzaro Wanted <em>Forever Absolu</em></h3>
+                <p class="gift__pitch">Un parfum qui sent l’encens, le whisky et la vanille. En résumé : le repas de Noël, mais en plus élégant. Il tient 24 heures sur la peau, ce qui est plus que certains de tes discours.</p>
+                <ul class="gift__facts">
+                  <li>Tête : encens. Cœur : whisky. Fond : vanille. Conclusion : tu sens bon.</li>
+                  <li>Tenue annoncée : 24 h. Même après la vaisselle.</li>
+                  <li>Le flacon a une forme de trophée. Tu pourras le poser sur la cheminée et dire que c’est toi qui l’as choisi.</li>
+                </ul>
+                <div class="gift__risk">
+                  <div class="risk__dots" aria-hidden="true"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></div>
+                  <span class="risk__text">Risque 2/5 · Peut provoquer des compliments</span>
+                </div>
+                <div class="gift__actions">
+                  <a class="btn btn--shop btn--block" href="https://www.notino.fr/azzaro/wanted-forever-absolu-parfum-pour-homme/p-16359200/" target="_blank" rel="noopener noreferrer">Voir chez Notino <span aria-hidden="true">↗</span></a>
+                  <button class="pick" type="button" data-pick="azzaro" aria-pressed="false">
+                    <span class="pick__box" aria-hidden="true">✓</span>
+                    <span class="pick__label">Je prends celui-là</span>
+                  </button>
+                </div>
+              </div>
+              <div class="stamp" aria-hidden="true">Validé<br>par Papa</div>
+            </article>
+
+            <!-- 02 · LIP -->
+            <article class="gift" id="gift-lip" data-id="lip" style="--accent: rgba(74, 111, 165, .22);">
+              <div class="gift__top">
+                <span class="gift__num">Lot n°02</span>
+                <span class="gift__badge">Made in France</span>
+              </div>
+              <div class="gift__media">
+                <span class="gift__price">249 €<small>chez LIP</small></span>
+                <picture>
+                  <source srcset="assets/lip.webp" type="image/webp">
+                  <img src="assets/lip.png" alt="Montre LIP Churchill T18 à bracelet cuir bleu" width="276" height="676" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <div class="gift__body">
+                <p class="gift__kicker">Montre française · bracelet cuir</p>
+                <h3>LIP <em>Churchill T18</em></h3>
+                <p class="gift__pitch">Une vraie montre. Rectangulaire, française, avec des aiguilles et tout. Pas de notifications, pas de mise à jour, pas de « stockage presque plein ». Juste l’heure. Incroyable, non ?</p>
+                <ul class="gift__facts">
+                  <li>Tu dis souvent : « de mon temps, les objets duraient ». C’est l’occasion de prouver que tu avais raison.</li>
+                  <li>Elle va avec tout. Même avec le pull que tu portes depuis 1998.</li>
+                  <li>Garantie 2 ans. Le temps de te convaincre de l’enlever sous la douche.</li>
+                </ul>
+                <div class="gift__risk">
+                  <div class="risk__dots" aria-hidden="true"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></div>
+                  <span class="risk__text">Risque 2/5 · Peut te donner envie de parler de mécanique</span>
+                </div>
+                <div class="gift__actions">
+                  <a class="btn btn--shop btn--block" href="https://lip.fr/fr/churchill/390-lip-churchill-t18-671937" target="_blank" rel="noopener noreferrer">Voir chez LIP <span aria-hidden="true">↗</span></a>
+                  <button class="pick" type="button" data-pick="lip" aria-pressed="false">
+                    <span class="pick__box" aria-hidden="true">✓</span>
+                    <span class="pick__label">Je prends celui-là</span>
+                  </button>
+                </div>
+              </div>
+              <div class="stamp" aria-hidden="true">Validé<br>par Papa</div>
+            </article>
+
+            <!-- 03 · LOGITECH -->
+            <article class="gift" id="gift-logitech" data-id="logitech" style="--accent: rgba(46, 106, 79, .18);">
+              <div class="gift__top">
+                <span class="gift__num">Lot n°03</span>
+                <span class="gift__badge">La paix des ménages</span>
+              </div>
+              <div class="gift__media">
+                <span class="gift__price">109,99 €<small>sur Amazon</small></span>
+                <picture>
+                  <source srcset="assets/logitech.webp" type="image/webp">
+                  <img src="assets/logitech.png" alt="Casque gaming sans fil Logitech G PRO X 2 LIGHTSPEED blanc" width="706" height="900" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <div class="gift__body">
+                <p class="gift__kicker">Casque gaming sans fil · blanc</p>
+                <h3>Logitech <em>G PRO X 2</em></h3>
+                <p class="gift__pitch">Pour que tu arrêtes de dire que « le casque du salon grésille ». Sans fil, micro amovible, Bluetooth, USB, jack. Tu vas pouvoir entendre les enfants crier dans Fortnite en très haute fidélité.</p>
+                <ul class="gift__facts">
+                  <li>« Je ne joue pas, je regarde » ne trompe plus personne depuis 2019.</li>
+                  <li>Fonctionne aussi pour regarder le foot sans entendre les commentaires. Ou avec, si tu aimes souffrir.</li>
+                  <li>Micro amovible : tu peux le retirer pour faire semblant de ne pas entendre quand on te demande de sortir les poubelles.</li>
+                </ul>
+                <div class="gift__risk">
+                  <div class="risk__dots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span><span></span></div>
+                  <span class="risk__text">Risque 1/5 · Peut provoquer une partie de trop à 1 h du matin</span>
+                </div>
+                <div class="gift__actions">
+                  <a class="btn btn--shop btn--block" href="https://www.amazon.fr/dp/B07W4DJDCW" target="_blank" rel="noopener noreferrer">Voir sur Amazon <span aria-hidden="true">↗</span></a>
+                  <button class="pick" type="button" data-pick="logitech" aria-pressed="false">
+                    <span class="pick__box" aria-hidden="true">✓</span>
+                    <span class="pick__label">Je prends celui-là</span>
+                  </button>
+                </div>
+              </div>
+              <div class="stamp" aria-hidden="true">Validé<br>par Papa</div>
+            </article>
+
+            <!-- NOTE -->
+            <aside class="note-card" aria-label="Note de l’auteur">
+              <div class="note-card__quote" aria-hidden="true">“</div>
+              <div class="note-card__main">
+                <p>Un conseil de quelqu’un qui te connaît : la montre, tu la garderas plus longtemps que le parfum. Et elle ne se renverse pas.</p>
+                <div class="note-card__star" aria-hidden="true">✦</div>
+                <p class="note-card__extra">P.S. : si tu prends la montre, je veux bien l’essayer. Juste pour vérifier qu’elle fonctionne.</p>
+              </div>
+              <span class="note-card__sign">— Ton enfant, qui a réfléchi 4 secondes</span>
+            </aside>
+
+            <!-- 04 · TOM FORD -->
+            <article class="gift gift--nuclear" id="gift-tomford" data-id="tomford">
+              <div class="hazard" aria-hidden="true"></div>
+              <div class="gift__top">
+                <span class="gift__num">Lot n°04</span>
+                <span class="gift__badge gift__badge--danger">⚠ Option nucléaire</span>
+              </div>
+              <div class="gift__media">
+                <span class="gift__price">271 €<small>⚠ prix choc · Sephora</small></span>
+                <picture>
+                  <source srcset="assets/tomford.webp" type="image/webp">
+                  <img src="assets/tomford.png" alt="Flacon Tom Ford Tobacco Vanille Eau de Parfum 50 ml" width="345" height="729" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <div class="gift__body">
+                <p class="gift__kicker">Eau de parfum · 50 ml · si tu pètes un plomb</p>
+                <h3>Tom Ford <em>Tobacco Vanille</em></h3>
+                <p class="gift__pitch">Le parfum qui coûte plus cher que la dinde, le foie gras et le sapin réunis. Il sent le tabac, la vanille et le luxe. C’est Noël en flacon. C’est aussi l’option que tu peux refuser sans culpabiliser.</p>
+
+                <div class="lockbox" data-lockbox>
+                  <div class="lockbox__icon" aria-hidden="true">🔒</div>
+                  <p><strong>Accès réglementé.</strong> Cette zone contient un parfum à 271 €. Elle est réservée aux papas qui ont décidé de ne plus rien se refuser.</p>
+                  <button class="btn btn--danger btn--block" type="button" data-unlock>Déverrouiller l’option nucléaire</button>
+                </div>
+
+                <div class="gift__secret" data-secret hidden>
+                  <ul class="gift__facts">
+                    <li>271 € les 50 ml, soit 5,42 € le millilitre. Le millilitre, Papa.</li>
+                    <li>C’est 2,4 fois le prix de la montre. La montre donne l’heure. Le parfum sent la vanille. Chacun ses priorités.</li>
+                    <li>Tu peux le porter pour le réveillon. Les voisins penseront que tu as gagné au loto.</li>
+                  </ul>
+                  <div class="gift__risk">
+                    <div class="risk__dots" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span></div>
+                    <span class="risk__text">Risque 5/5 · Conseil de famille obligatoire</span>
+                  </div>
+                  <div class="gift__actions">
+                    <a class="btn btn--danger btn--block" href="https://www.sephora.fr/p/tobacco-vanille---eau-de-parfum-P533009.html" target="_blank" rel="noopener noreferrer">Je suis prêt à vendre un rein <span aria-hidden="true">↗</span></a>
+                    <button class="pick" type="button" data-pick="tomford" aria-pressed="false">
+                      <span class="pick__box" aria-hidden="true">✓</span>
+                      <span class="pick__label">Je prends celui-là</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="stamp stamp--danger" aria-hidden="true">Papa<br>a osé</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- RÉCAP -->
+      <section class="recap" id="recap">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow"><span class="eyebrow__star" aria-hidden="true">✦</span> 02 · Le passage en caisse</p>
+            <h2>Ton panier,<br><em>Papa.</em></h2>
+            <p>Il se met à jour à chaque cadeau coché. Aucun compte à créer. Aucun e-mail. Juste toi, ta carte bleue et ta conscience.</p>
+          </div>
+
+          <div class="receipt">
+            <div class="receipt__head">
+              <span>Reçu n° 2026-12-25</span>
+              <span>Client : Papa</span>
+            </div>
+
+            <div class="receipt__lines" id="receipt-lines">
+              <div class="receipt__empty">Rien de coché pour l’instant.<br><em>Le portefeuille respire.</em></div>
+            </div>
+
+            <div class="receipt__totals">
+              <div><span>Sous-total</span><span id="receipt-subtotal">0 €</span></div>
+              <div><span>Frais de dossier</span><span>0 €</span></div>
+              <div><span>Amour inconditionnel</span><span>Inclus</span></div>
+              <div class="is-total"><span>Total</span><span id="receipt-total">0 €</span></div>
+            </div>
+
+            <div class="gauge">
+              <div class="gauge__top">
+                <span>Jauge de ruine</span>
+                <span id="gauge-caption">Niveau : saint</span>
+              </div>
+              <div class="gauge__track" role="img" aria-label="Jauge du montant total">
+                <div class="gauge__fill" id="gauge-fill"></div>
+              </div>
+              <div class="gauge__labels" aria-hidden="true">
+                <span>Saint</span><span>Raisonnable</span><span>C’est Noël</span><span>Notaire</span>
+              </div>
+            </div>
+
+            <p class="receipt__quote" id="total-quote">Rien de coché. Le portefeuille respire. Toi, tu es un papa zen.</p>
+
+            <div class="receipt__actions">
+              <button class="btn btn--shop" type="button" data-copy-receipt>Copier le récap</button>
+              <button class="btn btn--outline-dark" type="button" data-select-all>Tout cocher</button>
+            </div>
+            <p class="receipt__nojs">Le panier interactif a besoin de JavaScript. Les prix et les liens sont sur les cartes ci-dessus.</p>
+            <p class="receipt__fine">TVA 0 % · Frais de dossier 0 € · Amour inconditionnel inclus · Aucun cookie, à part ceux de Noël.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODE D'EMPLOI + FAQ -->
+      <section class="section" id="notice">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow"><span class="eyebrow__star" aria-hidden="true">✦</span> 03 · Le mode d’emploi</p>
+            <h2>Tu sais déjà faire,<br><em>mais on ne sait jamais.</em></h2>
+            <p>Quatre étapes. Pas de tutoriel YouTube. Pas de mot de passe oublié. Tu devrais t’en sortir.</p>
+          </div>
+
+          <div class="how-grid">
+            <div>
+              <h3 class="how-title">La notice</h3>
+              <ol class="steps">
+                <li>
+                  <span class="step__num" aria-hidden="true">01</span>
+                  <div>
+                    <h3>Choisis un cadeau.</h3>
+                    <p>Un seul. Ou plusieurs. Je ne suis pas ta conscience.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="step__num" aria-hidden="true">02</span>
+                  <div>
+                    <h3>Clique sur le bouton.</h3>
+                    <p>Il ouvre le vrai site du magasin. Ce n’est pas un piège (contrairement à la tombola de la kermesse).</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="step__num" aria-hidden="true">03</span>
+                  <div>
+                    <h3>Coche « Je prends celui-là ».</h3>
+                    <p>Le panier se remplit. C’est comme Amazon, mais avec des blagues et un total qui monte.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="step__num" aria-hidden="true">04</span>
+                  <div>
+                    <h3>Si tu es perdu, appelle-moi.</h3>
+                    <p>Je réponds. Parfois. Et je ne jugerai pas ton choix. Enfin, pas tout de suite.</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+
+            <div class="faq">
+              <h3 class="faq__title">Questions que tu ne te poses pas</h3>
+              <details>
+                <summary>Pourquoi un site et pas une liste sur le frigo ?</summary>
+                <p>Parce que la liste sur le frigo finit toujours sous un aimant et un dessin de 2014. Et le frigo ne fait pas de confettis.</p>
+              </details>
+              <details>
+                <summary>C’est quoi, l’option nucléaire ?</summary>
+                <p>Un parfum à 271 €. Il est là pour te faire relativiser les trois autres. La prochaine fois, je mets une voiture.</p>
+              </details>
+              <details>
+                <summary>Et si je prends tout ?</summary>
+                <p>Alors tu es officiellement mon héros. Et officieusement en train de négocier avec ton banquier. Le total est de 743,99 €, pour information.</p>
+              </details>
+              <details>
+                <summary>Les prix sont à jour ?</summary>
+                <p>Oui, au moment où j’ai fait le site, le 27 novembre 2026. Si tu lis ça en janvier, il faudra négocier.</p>
+              </details>
+              <details>
+                <summary>Pourquoi le casque est blanc ?</summary>
+                <p>Parce que le noir était en rupture. Et parce que le blanc va bien avec la poussière. C’est un choix de vie.</p>
+              </details>
+              <details>
+                <summary>Je peux payer en plusieurs fois ?</summary>
+                <p>Demande au Père Noël. Ah, c’est toi. Bon. On en reparle autour d’un café.</p>
+              </details>
+              <details>
+                <summary>Est-ce que j’ai été sage ?</summary>
+                <p>Tu as lu cette liste jusqu’ici. C’est déjà plus que certains. Le certificat est juste en dessous.</p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CERTIFICAT -->
+      <section class="certificate-section" aria-labelledby="certificate-title">
+        <div class="wrap">
+          <div class="certificate">
+            <p class="certificate__eyebrow">République du Salon · Ministère des Cadeaux</p>
+            <h2 id="certificate-title">Certificat de<br><em>Papa de l’année</em></h2>
+            <p class="certificate__body">
+              Décerné à <strong>Papa</strong> pour avoir lu cette liste jusqu’au bout,
+              sans cliquer sur « acheter » par accident.
+              Mention spéciale pour avoir résisté à l’option nucléaire.
+            </p>
+            <div class="certificate__seal" aria-hidden="true">
+              <span>★</span>
+              Certifié<br>conforme<br>2026
+            </div>
+            <div class="certificate__sign">Ton enfant, webmaster du dimanche</div>
+            <p class="certificate__fine">Valable jusqu’au 25 décembre 2026. Non remboursable. Ne confère aucun avantage fiscal.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FIN -->
+      <section class="outro">
+        <div class="wrap">
+          <p class="eyebrow"><span class="eyebrow__star" aria-hidden="true">✦</span> 05 · Fin du document</p>
+          <h2>Joyeux Noël,<br><em>Papa.</em></h2>
+          <p class="outro__text">
+            Merci d’avoir lu jusqu’ici. Même si tu n’achètes rien, tu as ri (au moins intérieurement).
+            C’est déjà un cadeau. Mais un vrai cadeau, c’est bien aussi.
+          </p>
+          <div class="outro__actions">
+            <button class="btn btn--primary" type="button" data-share>Partager le site</button>
+            <a class="btn btn--ghost" href="#cadeaux">Remonter voir les cadeaux</a>
+          </div>
+          <p class="outro__ps">
+            PS : il paraît qu’en cliquant 5 fois sur l’étoile en haut, il se passe quelque chose.
+            Je dis ça, je dis rien.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer__top">
+          <p class="footer__line">Fait main avec du CSS, du café et beaucoup trop d’amour.</p>
+          <p class="footer__line">Aucun cookie. Juste un peu de mémoire locale pour ne pas perdre tes clics.</p>
+        </div>
+        <p class="footer__fine">
+          Prix relevés le 27 novembre 2026. Ils peuvent changer. Les blagues, non.
+          Ce site n’est affilié à aucune des marques citées. C’est juste une liste de courses très sophistiquée.
+        </p>
+        <div class="footer__meta">
+          <span>© 2026 · Ton enfant, webmaster du dimanche</span>
+          <a href="#top">Retour en haut ↑</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- PANIER FIXE -->
+  <div class="cartbar" id="cartbar">
+    <div class="cartbar__inner">
+      <div class="cartbar__left">
+        <span class="cartbar__label">Panier <span class="cartbar__label-extra">de Papa</span></span>
+        <span class="cartbar__count" id="cart-count">0 cadeau</span>
+      </div>
+      <div class="cartbar__right">
+        <strong class="cartbar__total" id="cart-total" aria-live="polite">0 €</strong>
+        <a class="cartbar__cta" href="#recap">
+          <span class="cartbar__cta-long">Voir le récap</span>
+          <span class="cartbar__cta-short">Récap</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE OPTION NUCLÉAIRE -->
+  <dialog class="modal" id="nuclear-modal" aria-labelledby="nuclear-title">
+    <div class="modal__card">
+      <div class="modal__hazard" aria-hidden="true"></div>
+      <div class="modal__body">
+        <button class="modal__x" type="button" data-close-modal aria-label="Fermer">×</button>
+        <p class="modal__kicker">⚠ Dernier avertissement</p>
+        <h2 id="nuclear-title">Tu es sûr, Papa ?</h2>
+        <p>Ce cadeau coûte <strong>271 €</strong>. C’est 2,4 fois le prix de la montre. C’est aussi 271 baguettes. Ou 542 petits cafés.</p>
+        <p>En cliquant sur «&nbsp;Oui, je pète un plomb&nbsp;», tu confirmes être majeur, solvable, et prêt à assumer devant ton banquier.</p>
+        <p class="modal__small">Aucun remboursement émotionnel ne sera accepté. Le conseil de famille peut être convoqué sous 48 h.</p>
+        <div class="modal__actions">
+          <button class="btn btn--danger" type="button" data-confirm-nuclear>Oui, je pète un plomb</button>
+          <button class="btn btn--outline-dark" type="button" data-close-modal>Non, je suis raisonnable</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* ============================================================
+         CONFIGURATION — tu peux modifier les prix et les noms ici.
+         ============================================================ */
+      const GIFTS = [
+        { id: 'azzaro',   short: 'Azzaro Wanted Forever Absolu', price: 114,    locked: false },
+        { id: 'lip',      short: 'LIP Churchill T18',            price: 249,    locked: false },
+        { id: 'logitech', short: 'Casque Logitech G PRO X 2',    price: 109.99, locked: false },
+        { id: 'tomford',  short: 'Tom Ford Tobacco Vanille',     price: 271,    locked: true  }
+      ];
+
+      const STORAGE_KEY = 'noel-papa-2026-v1';
+      const MAX_TOTAL = GIFTS.reduce((sum, gift) => sum + gift.price, 0);
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const state = {
+        picked: new Set(),
+        unlocked: false
+      };
+
+      const $ = (selector, root = document) => root.querySelector(selector);
+      const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+
+      const els = {
+        cartbar: $('#cartbar'),
+        cartTotal: $('#cart-total'),
+        cartCount: $('#cart-count'),
+        receiptLines: $('#receipt-lines'),
+        receiptSubtotal: $('#receipt-subtotal'),
+        receiptTotal: $('#receipt-total'),
+        totalQuote: $('#total-quote'),
+        gaugeFill: $('#gauge-fill'),
+        gaugeCaption: $('#gauge-caption'),
+        selectAll: $('[data-select-all]'),
+        toast: $('#toast'),
+        dialog: $('#nuclear-modal')
+      };
+
+      /* ============================================================
+         UTILITAIRES
+         ============================================================ */
+      const formatPrice = (value) => new Intl.NumberFormat('fr-FR', {
+        style: 'currency',
+        currency: 'EUR',
+        minimumFractionDigits: Number.isInteger(value) ? 0 : 2,
+        maximumFractionDigits: 2
+      }).format(value);
+
+      let toastTimer;
+      function toast(message) {
+        if (!els.toast) return;
+        els.toast.textContent = message;
+        els.toast.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => els.toast.classList.remove('is-visible'), 3400);
+      }
+
+      function confettiBurst(x, y, count = 18) {
+        if (reduceMotion || typeof Element.prototype.animate !== 'function') return;
+        const colors = ['#d9482f', '#e9b75c', '#f8f1e3', '#3f8a67', '#f0c9a8'];
+        for (let i = 0; i < count; i++) {
+          const piece = document.createElement('i');
+          piece.className = 'confetti';
+          const size = 5 + Math.random() * 8;
+          piece.style.left = x + 'px';
+          piece.style.top = y + 'px';
+          piece.style.width = size + 'px';
+          piece.style.height = size + 'px';
+          piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+          piece.style.borderRadius = Math.random() > .5 ? '50%' : '2px';
+          document.body.appendChild(piece);
+
+          const angle = Math.random() * Math.PI * 2;
+          const distance = 55 + Math.random() * 170;
+          const dx = Math.cos(angle) * distance;
+          const dy = Math.sin(angle) * distance - 35;
+          const rotation = Math.random() * 760 - 380;
+
+          const animation = piece.animate([
+            { transform: 'translate(-50%, -50%) rotate(0deg) scale(1)', opacity: 1 },
+            { transform: 'translate(calc(-50% + ' + dx + 'px), calc(-50% + ' + dy + 'px)) rotate(' + rotation + 'deg) scale(.35)', opacity: 0 }
+          ], {
+            duration: 700 + Math.random() * 700,
+            easing: 'cubic-bezier(.15, .7, .3, 1)'
+          });
+
+          animation.onfinish = () => piece.remove();
+        }
+      }
+
+      function confettiFrom(element, count = 18) {
+        if (!element) return;
+        const rect = element.getBoundingClientRect();
+        confettiBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, count);
+      }
+
+      async function copyText(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (error) {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          let ok = false;
+          try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+          textarea.remove();
+          return ok;
+        }
+      }
+
+      /* ============================================================
+         ÉTAT & SAUVEGARDE
+         ============================================================ */
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const saved = JSON.parse(raw);
+          if (Array.isArray(saved.picked)) {
+            saved.picked.forEach((id) => {
+              if (GIFTS.some((gift) => gift.id === id)) state.picked.add(id);
+            });
+          }
+          state.unlocked = Boolean(saved.unlocked);
+          if (!state.unlocked) state.picked.delete('tomford');
+        } catch (error) {
+          // localStorage indisponible : le site fonctionne quand même.
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            picked: Array.from(state.picked),
+            unlocked: state.unlocked
+          }));
+        } catch (error) {
+          // Pas grave : on garde l'état en mémoire pour la session.
+        }
+      }
+
+      /* ============================================================
+         RENDU
+         ============================================================ */
+      function getQuote(picked, total) {
+        if (!picked.length) {
+          return 'Rien de coché. Le portefeuille respire. Toi, tu es un papa zen.';
+        }
+        if (state.picked.has('tomford') && picked.length === 1) {
+          return 'L’option nucléaire, direct. Tu n’as pas peur, toi. Le banquier, si.';
+        }
+        if (total >= 740) {
+          return 'Tout coché. Le conseil de famille est convoqué. Apporte des viennoiseries.';
+        }
+        if (state.picked.has('tomford')) {
+          return 'L’option nucléaire est dans le panier. Le banquier va poser des questions. Prépare un discours.';
+        }
+        if (total >= 400) {
+          return 'Bon. C’est Noël. On ne compte plus. Enfin, si, le site compte pour toi.';
+        }
+        if (total >= 250) {
+          return 'Raisonnable. Presque décevant. Tu peux encore craquer.';
+        }
+        return 'Un choix mesuré. Le portefeuille te remercie. Ton enfant, un peu moins.';
+      }
+
+      function getGaugeCaption(percent) {
+        if (percent === 0) return 'Niveau : saint';
+        if (percent < 34) return 'Niveau : raisonnable';
+        if (percent < 67) return 'Niveau : c’est Noël';
+        if (percent < 100) return 'Niveau : banquier nerveux';
+        return 'Niveau : notaire';
+      }
+
+      function receiptLine(gift, index) {
+        return '<div class="receipt__line">' +
+          '<a class="receipt__line-name" href="#gift-' + gift.id + '">' +
+            '<span class="receipt__line-num">' + String(index + 1).padStart(2, '0') + '</span> ' + gift.short +
+          '</a>' +
+          '<span class="receipt__line-price">' + formatPrice(gift.price) + '</span>' +
+          '<button class="receipt__line-x" type="button" data-remove="' + gift.id + '" aria-label="Retirer ' + gift.short + ' du panier">×</button>' +
+        '</div>';
+      }
+
+      function updateUI() {
+        const picked = GIFTS.filter((gift) => state.picked.has(gift.id));
+        const total = picked.reduce((sum, gift) => sum + gift.price, 0);
+        const percent = MAX_TOTAL ? Math.min(100, (total / MAX_TOTAL) * 100) : 0;
+
+        if (els.cartTotal) els.cartTotal.textContent = formatPrice(total);
+        if (els.cartCount) els.cartCount.textContent = picked.length + (picked.length > 1 ? ' cadeaux' : ' cadeau');
+        if (els.cartbar) {
+          els.cartbar.classList.toggle('has-items', picked.length > 0);
+          els.cartbar.classList.toggle('has-nuclear', state.picked.has('tomford'));
+        }
+
+        if (els.receiptLines) {
+          els.receiptLines.innerHTML = picked.length
+            ? picked.map((gift, index) => receiptLine(gift, index)).join('')
+            : '<div class="receipt__empty">Rien de coché pour l’instant.<br><em>Le portefeuille respire.</em></div>';
+        }
+
+        if (els.receiptSubtotal) els.receiptSubtotal.textContent = formatPrice(total);
+        if (els.receiptTotal) els.receiptTotal.textContent = formatPrice(total);
+        if (els.totalQuote) els.totalQuote.textContent = getQuote(picked, total);
+        if (els.gaugeFill) {
+          els.gaugeFill.style.width = percent + '%';
+          els.gaugeFill.style.background = percent === 0
+            ? 'transparent'
+            : percent < 34
+              ? 'var(--green-light)'
+              : percent < 67
+                ? 'var(--gold-dark)'
+                : 'var(--red)';
+        }
+        if (els.gaugeCaption) els.gaugeCaption.textContent = getGaugeCaption(percent);
+
+        $$('[data-pick]').forEach((button) => {
+          const id = button.dataset.pick;
+          const isPicked = state.picked.has(id);
+          button.setAttribute('aria-pressed', isPicked ? 'true' : 'false');
+          const label = $('.pick__label', button);
+          if (label) {
+            label.textContent = isPicked
+              ? (id === 'tomford' ? 'Papa a osé' : 'C’est noté, Papa')
+              : 'Je prends celui-là';
+          }
+          const card = button.closest('.gift');
+          if (card) card.classList.toggle('is-picked', isPicked);
+        });
+
+        if (els.selectAll) {
+          const selectable = GIFTS.filter((gift) => !gift.locked || state.unlocked);
+          const allSelected = selectable.length > 0 && selectable.every((gift) => state.picked.has(gift.id));
+          els.selectAll.textContent = allSelected ? 'Tout décocher' : 'Tout cocher';
+        }
+      }
+
+      /* ============================================================
+         ACTIONS
+         ============================================================ */
+      function bumpCart() {
+        if (!els.cartbar || reduceMotion) return;
+        els.cartbar.classList.remove('bump');
+        void els.cartbar.offsetWidth;
+        els.cartbar.classList.add('bump');
+        setTimeout(() => els.cartbar.classList.remove('bump'), 380);
+      }
+
+      function toggleGift(id, sourceElement) {
+        const gift = GIFTS.find((item) => item.id === id);
+        if (!gift) return;
+
+        if (gift.locked && !state.unlocked) {
+          openNuclearModal();
+          return;
+        }
+
+        if (state.picked.has(id)) {
+          state.picked.delete(id);
+          toast('Retiré du panier. Le portefeuille respire.');
+        } else {
+          state.picked.add(id);
+          toast(id === 'tomford'
+            ? 'Papa a osé. Le conseil de famille est prévenu.'
+            : 'Ajouté au panier. Aucun engagement, sauf moral.');
+          confettiFrom(sourceElement, 18);
+          bumpCart();
+        }
+
+        saveState();
+        updateUI();
+      }
+
+      function removeGift(id) {
+        if (!state.picked.has(id)) return;
+        state.picked.delete(id);
+        saveState();
+        updateUI();
+        toast('Retiré du panier. Le portefeuille respire.');
+      }
+
+      function toggleAll() {
+        const selectable = GIFTS.filter((gift) => !gift.locked || state.unlocked);
+        const allSelected = selectable.length > 0 && selectable.every((gift) => state.picked.has(gift.id));
+
+        if (allSelected) {
+          state.picked.clear();
+          toast('Tout décoché. Retour à la sagesse.');
+        } else {
+          selectable.forEach((gift) => state.picked.add(gift.id));
+          toast(state.unlocked
+            ? 'Tout coché. Le banquier a été prévenu.'
+            : 'Les trois cadeaux raisonnables sont cochés. L’option nucléaire reste verrouillée.');
+          confettiFrom(els.selectAll, 30);
+          bumpCart();
+        }
+
+        saveState();
+        updateUI();
+      }
+
+      function openNuclearModal() {
+        if (!els.dialog) return;
+        if (typeof els.dialog.showModal === 'function') {
+          els.dialog.showModal();
+        } else {
+          els.dialog.setAttribute('open', '');
+        }
+        document.body.classList.add('modal-open');
+      }
+
+      function closeNuclearModal() {
+        if (!els.dialog) return;
+        if (typeof els.dialog.close === 'function') {
+          els.dialog.close();
+        } else {
+          els.dialog.removeAttribute('open');
+        }
+        document.body.classList.remove('modal-open');
+      }
+
+      function unlockNuclear(options = {}) {
+        const { announce = true, scroll = true, focus = true } = options;
+        if (!state.unlocked) {
+          state.unlocked = true;
+          saveState();
+        }
+
+        const card = $('#gift-tomford');
+        if (!card) return;
+        card.classList.add('is-unlocked');
+        const lockbox = $('[data-lockbox]', card);
+        const secret = $('[data-secret]', card);
+        if (lockbox) lockbox.hidden = true;
+        if (secret) {
+          secret.hidden = false;
+          secret.classList.add('is-revealed');
+        }
+
+        updateUI();
+
+        if (announce) {
+          toast('Option nucléaire déverrouillée. Le conseil de famille est prévenu.');
+          confettiBurst(window.innerWidth / 2, window.innerHeight / 2, 48);
+        }
+
+        if (scroll) {
+          card.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+        }
+
+        if (focus) {
+          setTimeout(() => {
+            const pickButton = $('[data-pick="tomford"]', card);
+            if (pickButton) pickButton.focus({ preventScroll: true });
+          }, 380);
+        }
+      }
+
+      async function shareSite() {
+        const data = {
+          title: 'Papa, j’ai fait un site.',
+          text: 'Ma liste de Noël 2026. 4 cadeaux. 1 seule carte bleue. 0 pression.',
+          url: window.location.href
+        };
+
+        if (navigator.share) {
+          try {
+            await navigator.share(data);
+            return;
+          } catch (error) {
+            if (error && error.name === 'AbortError') return;
+          }
+        }
+
+        const copied = await copyText(window.location.href);
+        toast(copied
+          ? 'Lien copié. Envoie-le à qui tu veux. (À ton banquier, par exemple.)'
+          : 'Impossible de copier le lien. Tu peux copier l’adresse depuis ta barre de navigation.');
+      }
+
+      async function copyReceipt() {
+        const picked = GIFTS.filter((gift) => state.picked.has(gift.id));
+        if (!picked.length) {
+          toast('Le panier est vide. Il n’y a rien à copier, à part ta sagesse.');
+          return;
+        }
+
+        const total = picked.reduce((sum, gift) => sum + gift.price, 0);
+        const lines = picked.map((gift, index) =>
+          String(index + 1).padStart(2, '0') + '. ' + gift.short + ' — ' + formatPrice(gift.price)
+        );
+
+        const text = [
+          'LA LISTE DE NOËL 2026',
+          '----------------------------------',
+          ...lines,
+          '----------------------------------',
+          'TOTAL : ' + formatPrice(total),
+          'Amour inconditionnel : inclus',
+          '',
+          window.location.href
+        ].join('\n');
+
+        const copied = await copyText(text);
+        toast(copied
+          ? 'Récapitulatif copié. Tu peux l’envoyer à ton banquier.'
+          : 'Impossible de copier. Tu peux faire une photo de l’écran, ça marche aussi.');
+      }
+
+      /* ============================================================
+         COMPTE À REBOURS
+         ============================================================ */
+      function startCountdown() {
+        // Change cette date si tu réutilises le site une autre année.
+        const deadline = new Date('2026-12-25T00:00:00+01:00').getTime();
+        const daysEl = $('#cd-days');
+        const hoursEl = $('#cd-hours');
+        const minutesEl = $('#cd-minutes');
+        const secondsEl = $('#cd-seconds');
+        const labelEl = $('#countdown-label');
+        if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
+
+        const tick = () => {
+          const diff = deadline - Date.now();
+
+          if (diff <= 0) {
+            daysEl.textContent = '00';
+            hoursEl.textContent = '00';
+            minutesEl.textContent = '00';
+            secondsEl.textContent = '00';
+            if (labelEl) labelEl.textContent = 'C’est Noël, Papa.';
+            return;
+          }
+
+          const days = Math.floor(diff / 86400000);
+          const hours = Math.floor((diff % 86400000) / 3600000);
+          const minutes = Math.floor((diff % 3600000) / 60000);
+          const seconds = Math.floor((diff % 60000) / 1000);
+
+          daysEl.textContent = String(days).padStart(2, '0');
+          hoursEl.textContent = String(hours).padStart(2, '0');
+          minutesEl.textContent = String(minutes).padStart(2, '0');
+          secondsEl.textContent = String(seconds).padStart(2, '0');
+        };
+
+        tick();
+        setInterval(tick, 1000);
+      }
+
+      /* ============================================================
+         NEIGE
+         ============================================================ */
+      function makeSnow() {
+        if (reduceMotion) return;
+        const snow = $('.snow');
+        if (!snow) return;
+        const count = window.innerWidth < 640 ? 28 : 44;
+        const fragment = document.createDocumentFragment();
+
+        for (let i = 0; i < count; i++) {
+          const flake = document.createElement('span');
+          const size = 2 + Math.random() * 4;
+          flake.style.setProperty('--x', (Math.random() * 100) + '%');
+          flake.style.setProperty('--s', size + 'px');
+          flake.style.setProperty('--o', (0.18 + Math.random() * 0.55).toFixed(2));
+          flake.style.setProperty('--d', (9 + Math.random() * 14) + 's');
+          flake.style.setProperty('--delay', (-Math.random() * 22) + 's');
+          flake.style.setProperty('--drift', (Math.random() * 80 - 40) + 'px');
+          fragment.appendChild(flake);
+        }
+
+        snow.appendChild(fragment);
+      }
+
+      /* ============================================================
+         ŒUF DE PÂQUES (en avance)
+         ============================================================ */
+      function initStar() {
+        const star = $('[data-star]');
+        if (!star) return;
+        let clicks = 0;
+        let resetTimer;
+
+        star.addEventListener('click', () => {
+          clicks += 1;
+          clearTimeout(resetTimer);
+          resetTimer = setTimeout(() => { clicks = 0; }, 2500);
+
+          if (!reduceMotion && typeof star.animate === 'function') {
+            star.animate([
+              { transform: 'rotate(0deg) scale(1)' },
+              { transform: 'rotate(180deg) scale(1.2)' },
+              { transform: 'rotate(360deg) scale(1)' }
+            ], { duration: 520, easing: 'cubic-bezier(.2, .8, .3, 1)' });
+          }
+
+          if (clicks >= 5) {
+            clicks = 0;
+            confettiFrom(star, 45);
+            toast('Joyeux Noël, Papa. Maintenant, arrête de cliquer et va acheter quelque chose.');
+          }
+        });
+      }
+
+      /* ============================================================
+         ÉVÉNEMENTS
+         ============================================================ */
+      function bindEvents() {
+        $$('[data-pick]').forEach((button) => {
+          button.addEventListener('click', () => toggleGift(button.dataset.pick, button));
+        });
+
+        $$('[data-share]').forEach((button) => {
+          button.addEventListener('click', shareSite);
+        });
+
+        const copyButton = $('[data-copy-receipt]');
+        if (copyButton) copyButton.addEventListener('click', copyReceipt);
+
+        if (els.selectAll) els.selectAll.addEventListener('click', toggleAll);
+
+        if (els.receiptLines) {
+          els.receiptLines.addEventListener('click', (event) => {
+            const removeButton = event.target.closest('[data-remove]');
+            if (removeButton) removeGift(removeButton.dataset.remove);
+          });
+        }
+
+        $$('[data-unlock]').forEach((button) => {
+          button.addEventListener('click', openNuclearModal);
+        });
+
+        $$('[data-close-modal]').forEach((button) => {
+          button.addEventListener('click', closeNuclearModal);
+        });
+
+        const confirmButton = $('[data-confirm-nuclear]');
+        if (confirmButton) {
+          confirmButton.addEventListener('click', () => {
+            closeNuclearModal();
+            unlockNuclear();
+          });
+        }
+
+        if (els.dialog) {
+          els.dialog.addEventListener('click', (event) => {
+            if (event.target === els.dialog) closeNuclearModal();
+          });
+          els.dialog.addEventListener('close', () => {
+            document.body.classList.remove('modal-open');
+          });
+        }
+      }
+
+      /* ============================================================
+         INIT
+         ============================================================ */
+      function init() {
+        loadState();
+        makeSnow();
+        startCountdown();
+        initStar();
+        bindEvents();
+
+        if (state.unlocked) {
+          unlockNuclear({ announce: false, scroll: false, focus: false });
+        } else {
+          updateUI();
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
