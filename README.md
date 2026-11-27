@@ -6,9 +6,10 @@ La liste de cadeaux de Noël de l’enfant, envoyée à son père : c’est Papa
 
 ## Ce qu’il y a dedans
 
-- 4 cartes cadeaux avec prix, liens vers les boutiques et photos produits.
+- 5 cartes cadeaux avec prix, liens vers les boutiques et photos produits.
 - Un panier qui se met à jour quand on clique sur « Je prends celui-là ».
 - Un récapitulatif façon ticket de caisse, copiable en un clic.
+- Une carte Bose avec le code BLACKFRIDAY expliqué (79,95 € au lieu de 99,95 €, et un bonus nouveau compte à ≈ 71,96 €).
 - Une option nucléaire (Tom Ford à 271 €) verrouillée derrière une modale de confirmation.
 - Un compte à rebours jusqu’au 25 décembre 2026.
 - Des confettis, de la neige, un certificat de Papa de l’année et un œuf de Pâques (en avance).

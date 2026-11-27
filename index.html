@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Papa, j’ai fait un site — Liste de Noël 2026</title>
-  <meta name="description" content="La liste de Noël 2026 de ton enfant : 4 cadeaux, des liens réels, des blagues douteuses et une option nucléaire à 271 €.">
+  <meta name="description" content="La liste de Noël 2026 de ton enfant : 5 cadeaux, dont une option nucléaire à 271 €, des liens réels et des blagues douteuses.">
   <meta name="theme-color" content="#0b1a15">
   <meta name="color-scheme" content="dark">
   <meta name="robots" content="noindex, nofollow">
@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://victorcesiva.github.io/noel-papa/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Papa, j’ai fait un site.">
-  <meta property="og:description" content="Ma liste de Noël 2026. 4 cadeaux. 1 seule carte bleue. 0 pression.">
+  <meta property="og:description" content="Ma liste de Noël 2026. 5 cadeaux. 1 seule carte bleue. 0 pression.">
   <meta property="og:image" content="https://victorcesiva.github.io/noel-papa/assets/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -805,6 +805,85 @@
       color: var(--red);
       font-size: .8em;
       line-height: 1.5;
+    }
+
+    .deal-note {
+      margin: 14px 0 16px;
+      border: 1px dashed rgba(17, 36, 29, .3);
+      border-radius: 10px;
+      background: rgba(46, 106, 79, .07);
+    }
+
+    .deal-note summary {
+      position: relative;
+      padding: 12px 34px 12px 14px;
+      list-style: none;
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 8.5px;
+      line-height: 1.5;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--green);
+    }
+
+    .deal-note summary::-webkit-details-marker { display: none; }
+
+    .deal-note summary span {
+      display: block;
+      margin-top: 2px;
+      color: var(--ink-soft);
+      font-size: 8px;
+      letter-spacing: .02em;
+      text-transform: none;
+    }
+
+    .deal-note summary::after {
+      content: "+";
+      position: absolute;
+      top: 50%;
+      right: 14px;
+      transform: translateY(-50%);
+      color: var(--red);
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .deal-note[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+
+    .deal-note__content { padding: 0 14px 14px; }
+
+    .deal-note ol {
+      display: grid;
+      gap: 5px;
+      margin: 0 0 10px;
+      padding-left: 18px;
+      color: var(--ink-soft);
+      font-size: .8rem;
+      line-height: 1.45;
+    }
+
+    .deal-note li::marker {
+      color: var(--red);
+      font-family: var(--mono);
+      font-size: .8em;
+    }
+
+    .deal-note strong { color: var(--ink); }
+
+    .deal-note__bonus {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: .78rem;
+      line-height: 1.5;
+    }
+
+    .deal-note__link {
+      color: var(--green);
+      font-family: var(--mono);
+      font-size: 8px;
+      letter-spacing: .02em;
+      text-underline-offset: 3px;
     }
 
     .gift__risk {
@@ -1975,36 +2054,6 @@
       .note-card__sign { flex: 0 0 auto; max-width: 190px; margin: 0; text-align: right; line-height: 1.5; }
     }
 
-    /* Entre 700 et 999 px : la troisième carte passe en pleine largeur
-       pour éviter une case vide à côté d'elle. */
-    @media (min-width: 700px) and (max-width: 999px) {
-      #gift-logitech {
-        grid-column: 1 / -1;
-        transform: none;
-        display: grid;
-        grid-template-columns: .9fr 1.1fr;
-        grid-template-rows: auto 1fr;
-      }
-      #gift-logitech .gift__top { grid-column: 1 / -1; }
-      #gift-logitech .gift__media {
-        grid-column: 1;
-        grid-row: 2;
-        aspect-ratio: auto;
-        min-height: 400px;
-        height: 100%;
-      }
-      #gift-logitech .gift__body { grid-column: 2; grid-row: 2; }
-      #gift-logitech .gift__media picture { inset: 26px 30px; }
-      #gift-logitech .stamp { top: 24%; right: 5%; }
-    }
-
-    /* Trois cartes côte à côte sur grand écran */
-    @media (min-width: 1000px) {
-      .gift-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .gift--nuclear { grid-column: 1 / -1; }
-      .note-card { grid-column: 1 / -1; }
-    }
-
     @media (min-width: 900px) {
       .gift--nuclear {
         display: grid;
@@ -2111,7 +2160,7 @@
             C’est ma liste de Noël. La mienne, pas la tienne : tu choisis, tu payes, je reçois. Oui, un site entier. Non, je n’avais pas que ça à faire. Enfin si.
           </p>
           <div class="hero__actions">
-            <a class="btn btn--primary" href="#cadeaux">Voir les 4 cadeaux <span aria-hidden="true">↓</span></a>
+            <a class="btn btn--primary" href="#cadeaux">Voir les 5 cadeaux <span aria-hidden="true">↓</span></a>
             <a class="btn btn--ghost" href="#notice">Mode d’emploi</a>
           </div>
 
@@ -2129,7 +2178,7 @@
               </div>
             </div>
             <p class="hero__micro">
-              4 cadeaux pour moi · <strong>744 €</strong> pour toi · 0 compte à créer<br>
+              5 cadeaux pour moi · <strong>824 €</strong> pour toi · 0 compte à créer<br>
               Livraison avant Noël si tu t’y prends maintenant.
             </p>
           </div>
@@ -2139,10 +2188,10 @@
       <div class="marquee" aria-hidden="true">
         <div class="marquee__track">
           <div class="marquee__group">
-            <span>Prix réels</span><span>Liens qui marchent (normalement)</span><span>Blagues douteuses</span><span>4 cadeaux pour moi</span><span>1 Papa pour payer</span><span>0 pression</span>
+            <span>Prix réels</span><span>Liens qui marchent (normalement)</span><span>Blagues douteuses</span><span>5 cadeaux pour moi</span><span>1 Papa pour payer</span><span>0 pression</span>
           </div>
           <div class="marquee__group">
-            <span>Prix réels</span><span>Liens qui marchent (normalement)</span><span>Blagues douteuses</span><span>4 cadeaux pour moi</span><span>1 Papa pour payer</span><span>0 pression</span>
+            <span>Prix réels</span><span>Liens qui marchent (normalement)</span><span>Blagues douteuses</span><span>5 cadeaux pour moi</span><span>1 Papa pour payer</span><span>0 pression</span>
           </div>
         </div>
       </div>
@@ -2151,7 +2200,7 @@
         <div class="wrap">
           <div class="section-head">
             <p class="eyebrow"><span class="eyebrow__star" aria-hidden="true">✦</span> 01 · La sélection</p>
-            <h2>Quatre cadeaux.<br><em>Une seule carte bleue.</em></h2>
+            <h2>Cinq cadeaux.<br><em>Une seule carte bleue.</em></h2>
             <p class="section-head__intro">Clique sur « Je prends celui-là » pour ajouter le cadeau à ton panier. C’est comme Amazon, mais avec des blagues et sans algorithme.</p>
             <p class="section-note">Prix relevés le 27.11.2026. Ils peuvent changer. Les blagues, non.</p>
           </div>
@@ -2270,6 +2319,55 @@
               <div class="stamp" aria-hidden="true">Validé<br>par Papa</div>
             </article>
 
+
+            <!-- 04 · BOSE -->
+            <article class="gift" id="gift-bose" data-id="bose" style="--accent: rgba(233, 183, 92, .22);">
+              <div class="gift__top">
+                <span class="gift__num">Lot n°04</span>
+                <span class="gift__badge">Black Friday</span>
+              </div>
+              <div class="gift__media">
+                <span class="gift__price">79,95 €<small>code BLACKFRIDAY</small></span>
+                <picture>
+                  <source srcset="assets/bose.webp" type="image/webp">
+                  <img src="assets/bose.png" alt="Enceinte Bluetooth Bose SoundLink Flex 2e génération rose mauve" width="695" height="339" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <div class="gift__body">
+                <p class="gift__kicker">2e génération · enceinte Bluetooth portable</p>
+                <h3>Bose <em>SoundLink Flex</em></h3>
+                <p class="gift__pitch">Une enceinte Bluetooth portable, étanche (IP67), 12 h d’autonomie, avec un son Bose. Pour mettre de la musique partout, même dans la salle de bain. Surtout dans la salle de bain.</p>
+                <ul class="gift__facts">
+                  <li>Prix Bose : 99,95 €. Avec le code BLACKFRIDAY : 79,95 €, soit 20 € de moins.</li>
+                  <li>12 h d’autonomie, IP67, Bluetooth multipoint. Elle survit à la plage, à la douche et à tes playlists.</li>
+                </ul>
+                <details class="deal-note">
+                  <summary>Comment avoir 79,95 € <span>Code BLACKFRIDAY dans le panier</span></summary>
+                  <div class="deal-note__content">
+                    <ol>
+                      <li>Ajoute l’enceinte au panier sur Bose.fr (coloris Mauve Rosé).</li>
+                      <li>Dans le panier, saisis le code <strong>BLACKFRIDAY</strong>.</li>
+                      <li>Vérifie que le total passe à <strong>79,95 €</strong> avant de payer.</li>
+                    </ol>
+                    <p class="deal-note__bonus"><strong>Bonus nouveau compte :</strong> le code de bienvenue -10 % peut se cumuler avec BLACKFRIDAY (≈ 71,96 €). Ça dépend des comptes, donc surveille le panier.</p>
+                    <a class="deal-note__link" href="https://www.dealabs.com/bons-plans/enceinte-bluetooth-bose-soundlink-flex-2e-generation-micro-integre-son-haute-fidelite-12-heures-dautonomie-etanche-eau-et-poussiere-3469953" target="_blank" rel="noopener noreferrer">Voir le bon plan sur Dealabs ↗</a>
+                  </div>
+                </details>
+                <div class="gift__risk">
+                  <div class="risk__dots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span><span></span></div>
+                  <span class="risk__text">Risque 1/5 · Peut provoquer des voisins qui demandent à baisser le son</span>
+                </div>
+                <div class="gift__actions">
+                  <a class="btn btn--shop btn--block" href="https://www.bose.fr/p/speakers/bose-soundlink-flex-portable-speaker-2nd-gen/SLFLXII-SPEAKERWIRELESS.html?dwvar_SLFLXII-SPEAKERWIRELESS_color=ROSEWOOD%20MAUVE&amp;quantity=1" target="_blank" rel="noopener noreferrer">Voir chez Bose <span aria-hidden="true">↗</span></a>
+                  <button class="pick" type="button" data-pick="bose" aria-pressed="false">
+                    <span class="pick__box" aria-hidden="true">✓</span>
+                    <span class="pick__label">Je prends celui-là</span>
+                  </button>
+                </div>
+              </div>
+              <div class="stamp" aria-hidden="true">Validé<br>par Papa</div>
+            </article>
+
             <!-- NOTE -->
             <aside class="note-card" aria-label="Note de l’auteur">
               <div class="note-card__quote" aria-hidden="true">“</div>
@@ -2281,11 +2379,11 @@
               <span class="note-card__sign">— Ton enfant, qui a réfléchi 4 secondes</span>
             </aside>
 
-            <!-- 04 · TOM FORD -->
+            <!-- 05 · TOM FORD -->
             <article class="gift gift--nuclear" id="gift-tomford" data-id="tomford">
               <div class="hazard" aria-hidden="true"></div>
               <div class="gift__top">
-                <span class="gift__num">Lot n°04</span>
+                <span class="gift__num">Lot n°05</span>
                 <span class="gift__badge gift__badge--danger">⚠ Option nucléaire</span>
               </div>
               <div class="gift__media">
@@ -2377,7 +2475,7 @@
               <button class="btn btn--outline-dark" type="button" data-select-all>Tout cocher</button>
             </div>
             <p class="receipt__nojs">Le panier interactif a besoin de JavaScript. Les prix et les liens sont sur les cartes ci-dessus.</p>
-            <p class="receipt__fine">TVA 0 % · Frais de dossier 0 € · Amour inconditionnel inclus · Aucun cookie, à part ceux de Noël.</p>
+            <p class="receipt__fine">TVA 0 % · Frais de dossier 0 € · Amour inconditionnel inclus · Total calculé avec le code BLACKFRIDAY pour la Bose · Aucun cookie, à part ceux de Noël.</p>
           </div>
         </div>
       </section>
@@ -2434,11 +2532,11 @@
               </details>
               <details>
                 <summary>C’est quoi, l’option nucléaire ?</summary>
-                <p>Un parfum à 271 €. Il est là pour te faire relativiser les trois autres. La prochaine fois, je mets une voiture.</p>
+                <p>Un parfum à 271 €. Il est là pour te faire relativiser les quatre autres. La prochaine fois, je mets une voiture.</p>
               </details>
               <details>
                 <summary>Et si je prends tout ?</summary>
-                <p>Alors tu es officiellement mon héros. Et officieusement en train de négocier avec ton banquier. Le total est de 743,99 €, pour information.</p>
+                <p>Alors tu es officiellement mon héros. Et officieusement en train de négocier avec ton banquier. Le total est de 823,94 € (avec le code BLACKFRIDAY pour la Bose), pour information.</p>
               </details>
               <details>
                 <summary>Les prix sont à jour ?</summary>
@@ -2571,6 +2669,7 @@
         { id: 'azzaro',   short: 'Azzaro Wanted Forever Absolu', price: 114,    locked: false },
         { id: 'lip',      short: 'LIP Churchill T18',            price: 249,    locked: false },
         { id: 'logitech', short: 'Casque Logitech G PRO X 2',    price: 109.99, locked: false },
+        { id: 'bose',     short: 'Bose SoundLink Flex 2',         price: 79.95,  locked: false },
         { id: 'tomford',  short: 'Tom Ford Tobacco Vanille',     price: 271,    locked: true  }
       ];
 
@@ -2719,7 +2818,7 @@
         if (state.picked.has('tomford') && picked.length === 1) {
           return 'L’option nucléaire, direct. Tu n’as pas peur, toi. Le banquier, si.';
         }
-        if (total >= 740) {
+        if (picked.length === GIFTS.length) {
           return 'Tout coché. Le conseil de famille est convoqué. Apporte des viennoiseries.';
         }
         if (state.picked.has('tomford')) {
@@ -2861,7 +2960,7 @@
           selectable.forEach((gift) => state.picked.add(gift.id));
           toast(state.unlocked
             ? 'Tout coché. Le banquier a été prévenu.'
-            : 'Les trois cadeaux raisonnables sont cochés. L’option nucléaire reste verrouillée.');
+            : 'Les quatre cadeaux raisonnables sont cochés. L’option nucléaire reste verrouillée.');
           confettiFrom(els.selectAll, 30);
           bumpCart();
         }
@@ -2930,7 +3029,7 @@
       async function shareSite() {
         const data = {
           title: 'Papa, j’ai fait un site.',
-          text: 'Ma liste de Noël 2026. 4 cadeaux. 1 seule carte bleue. 0 pression.',
+          text: 'Ma liste de Noël 2026. 5 cadeaux. 1 seule carte bleue. 0 pression.',
           url: window.location.href
         };
 
